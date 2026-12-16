@@ -1,1 +1,25 @@
-
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="건강, 생활비, 생활기기, KC 인증 관련 무료 계산기와 실용 정보를 한곳에서 찾아보세요."><title>생활 계산기 연구소 | 무료 생활 도구</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172b40;font:17px/1.65 system-ui,sans-serif}header{background:#153b52;color:white;padding:48px 20px 40px;text-align:center}header small{letter-spacing:3px;color:#b5e4df}h1{font-size:clamp(30px,5vw,48px);margin:10px 0}header p{margin:0 0 24px;color:#e0eff4}main{max-width:1100px;margin:auto;padding:24px 18px}input{font:inherit;padding:15px 20px;border:1px solid #bccbd4;border-radius:12px;width:min(100%,620px);color:#172b40}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}button{font:inherit;cursor:pointer;border:1px solid #bacbd4;background:white;color:#203c50;border-radius:24px;padding:8px 16px}button[aria-pressed=true]{background:#153b52;color:white;border-color:#153b52}a{color:#145b78}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #db9a28;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.item{background:white;border:1px solid #dbe3e9;border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}.tag{font-size:13px;font-weight:700;color:#14736b}.item h3{font-size:22px;margin:8px 0}.item p{margin:0 0 18px;color:#43596a;flex:1}.go{display:inline-block;background:#155d68;color:white;border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:700}.pending{color:#566777;background:#eef2f5;border-radius:8px;padding:8px 12px;font-size:15px}.links{margin-top:36px;background:white;padding:24px;border-radius:16px}.links a{display:inline-block;margin:5px 18px 5px 0}footer{text-align:center;padding:24px 18px;color:#526575;font-size:14px}#count{color:#526575;margin:0 0 16px}h2{font-size:24px} </style></head><body><header><small>SMART LIFE TOOLS</small><h1>생활 계산기 연구소</h1><p>건강부터 생활비까지, 필요한 무료 도구를 한곳에서</p><label for="search" style="display:block;margin-bottom:8px">계산기 검색</label><input id="search" type="search" placeholder="예: BMI, 실업급여, 전기요금"></header><main><nav id="filters" aria-label="분야별 메뉴"></nav><h2>무료 도구 목록</h2><p id="count" aria-live="polite"></p><div id="tools" class="grid"></div><section class="links"><h2>함께 보면 좋은 생활 정보</h2><a href="https://blog.naver.com/body-signal">몸이보내는신호</a><a href="https://blog.naver.com/life50lab">50대 생활비 연구소</a><a href="https://dailydevicefix.com">생활기기 해결노트</a><p>건강 및 생활비 관련 계산 결과는 참고용이며, 진단이나 공식 지급액을 대신하지 않습니다.</p></section></main><footer>생활 계산기 연구소 · 무료 정보 안내<br>이 홈페이지는 검색어를 외부 서버로 전송하지 않습니다. 연결된 사이트의 개인정보 처리 방식은 해당 사이트에서 확인하세요.</footer><script>
+// 각 계산기의 실제 공개 주소를 마지막 따옴표 안에 입력하세요. 빈 주소는 연결 준비 중으로 표시됩니다.
+const data=[
+['건강','BMI 비만도 계산기','키와 체중으로 체질량지수를 확인합니다.',''],
+['건강','기초대사량 계산기','하루 기초 에너지 소비량을 추정합니다.',''],
+['건강','정상 체중 계산기','키에 따른 참고 체중 범위를 확인합니다.',''],
+['건강','하루 단백질 섭취량 계산기','체중에 따른 단백질 섭취 참고량을 확인합니다.',''],
+['건강','당화혈색소·평균혈당 계산기','당화혈색소와 추정 평균혈당의 관계를 확인합니다.',''],
+['건강','혈압 정상수치 확인기','혈압 수치의 참고 범위를 확인합니다.',''],
+['생활비','실업급여 예상액 계산기','실업급여 예상 지급액을 확인합니다.',''],
+['생활비','국민연금 전 생활비 계산기','연금 수령 전 필요한 생활비를 추정합니다.',''],
+['생활비','자동차 할부 계산기','월 납입금과 총 이자 부담을 추정합니다.',''],
+['생활비','주식 평단가 계산기','추가 매수 후 평균 매입 단가를 계산합니다.',''],
+['생활비','퇴직금 계산기','퇴직금 예상액을 확인하는 도구입니다.',''],
+['생활기기','가전제품 전기요금 계산기','가전제품의 전력 사용량과 비용을 추정하는 도구입니다.',''],
+['생활기기','스마트폰 요금 비교','통신 요금 비교를 위한 도구입니다.',''],
+['KC 인증','KC 인증 대상 확인','제품별 인증 대상 확인을 돕는 도구입니다.',''],
+['KC 인증','시험·검사 체크리스트','인증 준비 항목을 확인하는 도구입니다.','']
+];
+let active='전체';const cats=['전체','건강','생활비','생활기기','KC 인증'];const filters=document.querySelector('#filters'), list=document.querySelector('#tools'), search=document.querySelector('#search');
+function valid(url){try{return new URL(url).protocol==='https:'}catch{return false}}
+function render(){const q=search.value.trim().toLowerCase().replace(/\s/g,'');const items=data.filter(d=>(active==='전체'||d[0]===active)&&d.slice(0,3).join(' ').toLowerCase().replace(/\s/g,'').includes(q));list.replaceChildren();document.querySelector('#count').textContent=`${items.length}개 도구 · 이용 가능 ${items.filter(d=>valid(d[3])).length}개`;for(const [cat,name,desc,url] of items){const card=document.createElement('article');card.className='item';for(const [tag,cls,txt] of [['span','tag',cat],['h3','',name],['p','',desc]]){const e=document.createElement(tag);e.className=cls;e.textContent=txt;card.append(e)}const e=document.createElement(valid(url)?'a':'span');e.className=valid(url)?'go':'pending';e.textContent=valid(url)?'무료 이용하기':'연결 준비 중';if(valid(url))e.href=url;card.append(e);list.append(card)}if(!items.length){const p=document.createElement('p');p.textContent='검색 결과가 없습니다. 다른 검색어를 입력해 주세요.';list.append(p)}}
+for(const cat of cats){const b=document.createElement('button');b.type='button';b.textContent=cat;b.setAttribute('aria-pressed',cat===active);b.onclick=()=>{active=cat;for(const el of filters.children)el.setAttribute('aria-pressed',el.textContent===active);render()};filters.append(b)}search.addEventListener('input',render);render();</script></body></html>
