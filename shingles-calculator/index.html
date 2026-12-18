@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174a44">
+<meta name="description" content="스카이조스터와 싱그릭스의 1회 가격, 접종 횟수, 가족 수와 지원금을 입력해 대상포진 예방접종 예상 비용을 무료로 비교하세요.">
+<title>대상포진 예방접종 가격 비교 계산기 | 몸이보내는신호</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#183b39;--muted:#536a69;--bg:#f2f7f5;--line:#dbe7e2;--green:#176b58;--mint:#e7f4ed;--blue:#235b89;--bluep:#eaf2fb;--white:#fff;--sun:#fff3d9}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.6;font-size:16px;word-break:keep-all}
+main{width:min(100% - 32px,900px);margin:auto;padding-bottom:48px}
+header{background:#174a44;color:#fff;padding:28px 0 38px}
+.hero{width:min(100% - 32px,900px);margin:auto}.brand{font-size:.95rem;font-weight:800;letter-spacing:.04em;color:#c4e8d9}h1{font-size:clamp(1.9rem,4vw,2.75rem);line-height:1.2;letter-spacing:-.05em;margin:12px 0}header p{color:#d4e7e3;margin:10px 0 0;max-width:620px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:20px;box-shadow:0 5px 18px #183b3907}
+h2{font-size:1.3rem;margin:0 0 14px;letter-spacing:-.035em}h3{font-size:1.15rem;margin:0 0 2px}p{margin:7px 0}small,.muted{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{margin-top:14px}label{display:block;font-weight:700;margin-bottom:6px}.input{display:flex;align-items:center;border:1px solid #b9cbc5;background:white;border-radius:10px;padding:0 12px;gap:8px}.input:focus-within{outline:3px solid #9bd2bf}
+input{width:100%;min-width:0;padding:12px 0;border:0;outline:0;font:inherit;font-size:1.15rem;font-weight:750;color:var(--ink);background:transparent}input[aria-invalid=true]{color:#b42318}.input span{color:var(--muted);white-space:nowrap}
+.people{max-width:220px}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}button{cursor:pointer;font:inherit;font-weight:750;border:1px solid #b7cfc5;background:white;color:var(--ink);border-radius:10px;padding:9px 16px;min-height:44px}button:hover{background:#edf7f1}button:focus-visible,a:focus-visible{outline:3px solid #43aa8a;outline-offset:3px}.presets button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.option{padding:18px;border-radius:14px;border:1px solid var(--line);background:#f9fcfa}.option.blue{background:#f6faff;border-color:#d7e6f3}.type{font-size:.89rem;color:var(--muted)}.dose{display:inline-block;background:var(--mint);color:var(--green);font-size:.88rem;font-weight:750;border-radius:7px;padding:3px 9px;margin-top:8px}.blue .dose{background:var(--bluep);color:var(--blue)}
+.note{padding:12px 14px;border-radius:10px;background:#f2f6f4;color:#405c57;font-size:.9rem;margin:14px 0 0}
+.error{color:#b42318;font-weight:700;margin:12px 0 0}.result{padding:18px;border-radius:14px;background:var(--mint)}.result.blue{background:var(--bluep)}.result strong{display:block;font-size:clamp(1.45rem,4vw,2rem);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:4px 0 8px;overflow-wrap:anywhere}.result.blue strong{color:var(--blue)}.result dl{margin:0;border-top:1px solid #b8d3c5;padding-top:8px;font-size:.94rem}.result.blue dl{border-color:#c6d7e9}.result dl div{display:flex;gap:8px;justify-content:space-between;align-items:baseline;margin:3px 0}.result dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}.diff{background:#153f39;color:white;border-radius:14px;padding:18px;margin:18px 0}.diff strong{font-size:1.55rem;display:block;letter-spacing:-.03em;overflow-wrap:anywhere}.diff p{margin:2px 0;color:#cde3db;font-size:.92rem}
+.bars{display:grid;gap:13px;margin-top:18px}.bar-label{display:flex;gap:10px;justify-content:space-between;font-weight:700;font-size:.93rem}.track{height:15px;background:#edf2f1;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:20px;transition:width .18s ease}.fill.blue{background:var(--blue)}
+.actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#115e4e}.primary:disabled{opacity:.5;cursor:not-allowed}
+.links{display:grid;gap:8px}.links a{display:block;border:1px solid var(--line);padding:13px 16px;border-radius:10px;color:var(--green);text-decoration:none;font-weight:700;background:white}.links a:hover{text-decoration:underline}.warn{background:var(--sun);border:1px solid #eadcb9;border-radius:12px;padding:14px 16px;color:#654910;font-size:.94rem;margin:15px 0 0}footer{text-align:center;font-size:.85rem;color:var(--muted);margin-top:20px} [hidden]{display:none!important}
+@media(max-width:620px){main,.hero{width:calc(100% - 24px)}.card{padding:16px;border-radius:16px}.grid{grid-template-columns:1fr;gap:12px}.result strong{font-size:2rem}header{padding:24px 0 30px}.option,.result{padding:15px}.actions{flex-wrap:wrap}.actions button{min-width:120px}} @media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="brand">몸이보내는신호</div><h1>대상포진 예방접종<br>가격 비교 계산기</h1><p>1회 접종 가격만 비교하지 마세요. 전체 접종 횟수와 가족 수, 확인된 지원금을 반영한 예상 비용을 알아보세요.</p></div></header>
+<main>
+<section class="card" aria-labelledby="input-heading">
+<h2 id="input-heading">접종 비용 입력</h2>
+<p class="muted">초기 금액은 비교를 위한 예시이며 실제 병원 견적이나 최신 전국 평균 가격이 아닙니다.</p>
+<form id="calc" novalidate>
+<div class="field"><label for="people">접종 인원</label><div class="input people"><input id="people" type="number" inputmode="numeric" min="1" max="99" step="1" value="1"><span>명</span></div></div>
+<div class="presets" aria-label="인원 빠른 선택"><button type="button" data-count="1" aria-pressed="true">혼자</button><button type="button" data-count="2" aria-pressed="false">부부 2명</button><button type="button" data-count="3" aria-pressed="false">가족 3명</button><button type="button" data-count="4" aria-pressed="false">가족 4명</button></div>
+<div class="grid">
+<div class="option"><h3>스카이조스터</h3><div class="type">약독화 생백신</div><span class="dose">총 1회</span>
+<div class="field"><label for="sky">1인 1회 접종료</label><div class="input"><input id="sky" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="150000"><span>원</span></div></div>
+<div class="field"><label for="skySupport">확인된 전체 지원금</label><div class="input"><input id="skySupport" type="number" inputmode="numeric" min="0" max="20000000000" step="1" value="0"><span>원</span></div></div>
+</div>
+<div class="option blue"><h3>싱그릭스</h3><div class="type">재조합백신</div><span class="dose">총 2회 · 보통 2~6개월 간격</span>
+<div class="field"><label for="shing">1인 1회 접종료</label><div class="input"><input id="shing" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="250000"><span>원</span></div></div>
+<div class="field"><label for="shingSupport">확인된 전체 지원금</label><div class="input"><input id="shingSupport" type="number" inputmode="numeric" min="0" max="20000000000" step="1" value="0"><span>원</span></div></div>
+</div>
+</div>
+<p class="note">지원금은 접종 인원 전체에 대해 해당 백신별로 확정된 총액만 입력하세요. 모르면 0원으로 두세요. 2회 패키지 견적은 2로 나눈 금액을 싱그릭스 1회 접종료에 입력하세요(원 단위 반올림).</p>
+<div id="error" class="error" role="alert" hidden></div>
+</form>
+</section>
+<section class="card" aria-labelledby="result-heading"><h2 id="result-heading">예상 접종 비용 비교</h2>
+<div id="results" aria-live="polite">
+<p id="peopleText" class="muted"></p>
+<div class="grid">
+<div class="result"><h3>스카이조스터</h3><small>지원금 적용 후 총 부담액</small><strong id="skyNet"></strong><dl><div><dt>1인 총 접종료</dt><dd id="skyIndividual"></dd></div><div><dt>전체 접종료</dt><dd id="skyTotal"></dd></div><div><dt>차감 지원금</dt><dd id="skyApplied"></dd></div></dl></div>
+<div class="result blue"><h3>싱그릭스</h3><small>지원금 적용 후 총 부담액</small><strong id="shingNet"></strong><dl><div><dt>1인 총 접종료</dt><dd id="shingIndividual"></dd></div><div><dt>전체 접종료</dt><dd id="shingTotal"></dd></div><div><dt>차감 지원금</dt><dd id="shingApplied"></dd></div></dl></div>
+</div>
+<div class="diff"><span>두 백신의 예상 비용 차이</span><strong id="difference"></strong><p id="differenceInfo"></p></div>
+<div class="bars"><div><div class="bar-label"><span>스카이조스터</span><span id="skyBarText"></span></div><div class="track" aria-hidden="true"><div class="fill" id="skyBar"></div></div></div><div><div class="bar-label"><span>싱그릭스</span><span id="shingBarText"></span></div><div class="track" aria-hidden="true"><div class="fill blue" id="shingBar"></div></div></div></div>
+<p class="muted" id="supportNote" hidden>지원금이 접종료를 초과한 경우, 차감액은 해당 백신의 전체 접종료까지만 반영됩니다.</p>
+</div>
+<div class="actions"><button type="button" id="reset">초기화</button><button type="button" class="primary" id="copy">계산 결과 복사</button></div><p class="muted" role="status" id="status"></p>
+</section>
+<section class="card"><h2>접종 전에 확인하세요</h2>
+<div class="links"><a href="https://www.hira.or.kr/" target="_blank" rel="noopener noreferrer">건강보험심사평가원 · 비급여 진료비 정보 확인 ↗</a><a href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=1117&amp;menuLv=1" target="_blank" rel="noopener noreferrer">질병관리청 · 대상포진 예방접종 안내 ↗</a></div>
+<p>거주지 보건소에 무료·지원 접종 대상, 백신 종류, 예약 가능 여부를 문의하세요. 지자체 지원 조건은 서로 다를 수 있습니다.</p>
+<div class="warn"><strong>가격이 백신 선택 기준의 전부는 아닙니다.</strong><br>이 계산기는 동일한 백신을 입력한 인원 모두가 정해진 횟수만큼 새로 접종한다고 가정합니다. 이미 접종한 경우나 면역저하 상태 등은 의료진과 상담하세요. 추가 진찰료 등 별도 비용은 제외하며, 실제 부담액·무료접종 자격·접종 가능 여부를 확정하지 않습니다.</div></section>
+<footer>몸이보내는신호 · 무료 건강 정보 도구<br>입력 내용은 외부로 전송하거나 저장하지 않습니다.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ids=["people","sky","skySupport","shing","shingSupport"];
+const fields=ids.map($);
+const won=n=>n.toLocaleString("ko-KR")+"원";
+let latest=null;
+function amounts(price,doses,count,support){
+ const individual=price*doses,total=individual*count,applied=Math.min(total,support);
+ return {individual,total,applied,net:total-applied};
+}
+function calculate(){
+ $("status").textContent="";
+ const invalid=fields.filter(f=>f.value.trim()===""||!Number.isSafeInteger(f.valueAsNumber)||!f.validity.valid);
+ fields.forEach(f=>f.setAttribute("aria-invalid",String(invalid.includes(f))));
+ const people=$("people").valueAsNumber;
+ document.querySelectorAll("[data-count]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.count===people)));
+ if(invalid.length){$("error").textContent="인원은 1~99명, 금액은 입력 가능한 범위의 0원 이상 정수로 입력해 주세요."; $("error").hidden=false;$("results").hidden=true;$("copy").disabled=true;latest=null;return;}
+ $("error").hidden=true;$("results").hidden=false;$("copy").disabled=false;
+ const sky=amounts($("sky").valueAsNumber,1,people,$("skySupport").valueAsNumber);
+ const shing=amounts($("shing").valueAsNumber,2,people,$("shingSupport").valueAsNumber);
+ const diff=Math.abs(sky.net-shing.net);
+ latest={people,sky,shing,diff};
+ $("peopleText").textContent="접종 인원 "+people+"명 · 처음부터 전체 접종 완료 기준";
+ for(const [key,a] of Object.entries({sky,shing})){
+ for(const val of ["individual","total","applied","net"]) $(key+val[0].toUpperCase()+val.slice(1)).textContent=won(a[val]);
+ $(key+"BarText").textContent=won(a.net);
+ $(key+"Bar").style.width=(Math.max(sky.net,shing.net)?a.net/Math.max(sky.net,shing.net)*100:0)+"%";
+ }
+ $("difference").textContent=won(diff);
+ $("differenceInfo").textContent=diff===0?"입력 조건에서 두 백신의 부담액이 같습니다.": (sky.net<shing.net?"싱그릭스":"스카이조스터")+"의 예상 부담액이 "+won(diff)+" 더 높습니다.";
+ $("supportNote").hidden=$("skySupport").valueAsNumber<=sky.total&&$("shingSupport").valueAsNumber<=shing.total;
+}
+fields.forEach(f=>f.addEventListener("input",calculate));
+$("calc").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll("[data-count]").forEach(b=>b.addEventListener("click",()=>{$("people").value=b.dataset.count;calculate();}));
+$("reset").addEventListener("click",()=>{$("calc").reset();calculate();$("status").textContent="초기 금액으로 되돌렸습니다.";});
+$("copy").addEventListener("click",async()=>{
+ if(!latest)return;
+ const {people,sky,shing,diff}=latest;
+ const t=["[몸이보내는신호] 대상포진 예방접종 예상 비용", "접종 인원: "+people+"명","스카이조스터(1회): "+won(sky.net)+" / 지원금 "+won(sky.applied),"싱그릭스(2회): "+won(shing.net)+" / 지원금 "+won(shing.applied),"비용 차이: "+won(diff),"입력값 기준 예상 비용입니다. 실제 접종료와 지원 여부는 의료기관·보건소에 확인하세요."].join("\n");
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);}else{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}finally{a.remove();}if(!ok)throw Error("copy");}$("status").textContent="계산 결과를 복사했습니다.";}catch{ $("status").textContent="자동 복사가 되지 않았습니다. 화면의 결과를 직접 선택해 복사해 주세요."; }
+});
+calculate();
+</script>
+</body>
+</html>
