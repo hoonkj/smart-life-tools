@@ -1,186 +1,112 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="건강, 생활비, 생활기기, KC 인증 관련 무료 계산기와 실용 정보를 한곳에서 찾아보세요."><title>생활 계산기 연구소 | 무료 급여·퇴직금·대출·전기요금 계산기</title><link rel="canonical" href="https://hoonkj.github.io/smart-life-tools/"><meta property="og:title" content="생활 계산기 연구소 | 무료 생활 계산기"><meta property="og:description" content="급여, 퇴직금, 대출이자, 예적금, 전기요금, 건강 계산기를 한곳에서."><meta property="og:url" content="https://hoonkj.github.io/smart-life-tools/"><meta property="og:type" content="website"><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172b40;font:17px/1.65 system-ui,sans-serif}header{background:#153b52;color:white;padding:48px 20px 40px;text-align:center}header small{letter-spacing:3px;color:#b5e4df}h1{font-size:clamp(30px,5vw,48px);margin:10px 0}header p{margin:0 0 24px;color:#e0eff4}main{max-width:1100px;margin:auto;padding:24px 18px}input{font:inherit;padding:15px 20px;border:1px solid #bccbd4;border-radius:12px;width:min(100%,620px);color:#172b40}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}button{font:inherit;cursor:pointer;border:1px solid #bacbd4;background:white;color:#203c50;border-radius:24px;padding:8px 16px}button[aria-pressed=true]{background:#153b52;color:white;border-color:#153b52}a{color:#145b78}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #db9a28;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.item{background:white;border:1px solid #dbe3e9;border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}.tag{font-size:13px;font-weight:700;color:#14736b}.item h3{font-size:22px;margin:8px 0}.item p{margin:0 0 18px;color:#43596a;flex:1}.go{display:inline-block;background:#155d68;color:white;border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:700}.pending{color:#566777;background:#eef2f5;border-radius:8px;padding:8px 12px;font-size:15px}.links{margin-top:36px;background:white;padding:24px;border-radius:16px}.links a{display:inline-block;margin:5px 18px 5px 0}footer{text-align:center;padding:24px 18px;color:#526575;font-size:14px}#count{color:#526575;margin:0 0 16px}h2{font-size:24px} .share{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}.share a,.share button{background:white;color:#153b52;border:0;border-radius:8px;padding:8px 14px;text-decoration:none;font:inherit}.new{background:#e3f3ee;color:#116456;border-radius:5px;padding:2px 7px;margin-left:8px;font-size:12px}.quick{margin:0 0 24px;padding:18px;background:white;border-radius:12px}.quick a{display:inline-block;margin:4px 14px 4px 0}.intro{font-size:15px;color:#43596a}@media(max-width:600px){header{padding:30px 16px}.item{padding:18px}main{padding:16px}} </style></head><body><header><small>SMART LIFE TOOLS</small><h1>생활 계산기 연구소</h1><p>건강부터 생활비까지, 필요한 무료 도구를 한곳에서</p><label for="search" style="display:block;margin-bottom:8px">계산기 검색</label><input id="search" type="search" placeholder="예: BMI, 실업급여, 전기요금"><div class="share"><button id="copy" type="button">주소 복사</button><button id="share" type="button">공유하기</button><a href="https://www.threads.com/intent/post?text=%EC%83%9D%ED%99%9C%20%EA%B3%84%EC%82%B0%EA%B8%B0%20%EC%97%B0%EA%B5%AC%EC%86%8C%20https%3A%2F%2Fhoonkj.github.io%2Fsmart-life-tools%2F" target="_blank" rel="noopener noreferrer">Threads 공유</a></div><p id="status" role="status" style="margin:8px 0 0"></p></header><main><section class="quick"><h2>추천 계산기 · 신규 7종</h2><p class="intro">급여, 퇴직금, 금융, 공과금 및 아파트 면적을 간편하게 확인하세요.</p><a href="https://hoonkj.github.io/salary-calculator/">2027 월급·연봉 실수령액 계산기</a><a href="https://hoonkj.github.io/severance-pay-calculator/">퇴직금 계산기</a><a href="https://hoonkj.github.io/minimum-wage-calculator/">2027 최저시급·월급 계산기</a><a href="https://hoonkj.github.io/loan-interest-calculator/">대출이자 계산기</a><a href="https://hoonkj.github.io/savings-calculator/">예금·적금 이자 계산기</a><a href="https://hoonkj.github.io/electricity-calculator/">전기요금·가전제품 전기세 계산기</a><a href="https://hoonkj.github.io/area-calculator/">아파트 평수 계산기</a></section><nav id="filters" aria-label="분야별 메뉴"></nav><h2>무료 도구 목록</h2><p id="count" aria-live="polite"></p><p style="color:#526575;font-size:14px">등록된 링크는 각 공개 페이지로 이동합니다. 페이지가 열리지 않으면 해당 도구의 공개 설정을 확인해야 합니다.</p><div id="tools" class="grid"><article class="item"><span class="tag">생활비</span><h3>2027 월급·연봉 실수령액 계산기</h3><p>세전 급여와 예상 공제액으로 실수령액을 추정합니다.</p><a class="go" href="https://hoonkj.github.io/salary-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>퇴직금 계산기</h3><p>재직기간과 평균임금으로 예상 퇴직금을 계산합니다.</p><a class="go" href="https://hoonkj.github.io/severance-pay-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>2027 최저시급·월급 계산기</h3><p>시급과 주휴수당을 반영한 세전 급여를 계산합니다.</p><a class="go" href="https://hoonkj.github.io/minimum-wage-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>대출이자 계산기</h3><p>세 가지 상환 방식의 월 납입금과 총이자를 비교합니다.</p><a class="go" href="https://hoonkj.github.io/loan-interest-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>예금·적금 이자 계산기</h3><p>단리·복리 및 세후 만기 수령액을 비교합니다.</p><a class="go" href="https://hoonkj.github.io/savings-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활기기</span><h3>전기요금·가전제품 전기세 계산기</h3><p>주택용 누진요금과 가전제품 추가 전기료를 추정합니다.</p><a class="go" href="https://hoonkj.github.io/electricity-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>아파트 평수 계산기</h3><p>제곱미터와 평을 변환하고 전용률을 계산합니다.</p><a class="go" href="https://hoonkj.github.io/area-calculator/">도구 열기</a></article><article class="item"><span class="tag">건강</span><h3>하루 물 섭취량 계산기</h3><p>성별과 나이에 따른 수분 섭취 참고 기준을 오늘 마신 양과 비교합니다.</p><a class="go" href="https://hoonkj.github.io/body-signal-health/">도구 열기</a></article><article class="item"><span class="tag">건강</span><h3>BMI 비만도 계산기</h3><p>키와 체중으로 체질량지수를 확인합니다.</p><a class="go" href="https://hoonkj.github.io/bmi-calculator/">도구 열기</a></article><article class="item"><span class="tag">건강</span><h3>LDL 콜레스테롤 수치 확인기</h3><p>LDL 콜레스테롤 수치를 확인하는 참고 도구입니다.</p><a class="go" href="https://hoonkj.github.io/ldl-checker/">도구 열기</a></article><article class="item"><span class="tag">건강</span><h3>대변 형태 7단계 확인기</h3><p>브리스톨 대변 형태를 확인합니다.</p><a class="go" href="https://hoonkj.github.io/bristol-stool-check/">도구 열기</a></article><article class="item"><span class="tag">건강</span><h3>알코올 섭취량 계산기</h3><p>알코올 섭취량을 확인합니다.</p><a class="go" href="https://hoonkj.github.io/alcohol-calculator/">도구 열기</a></article><article class="item"><span class="tag">건강</span><h3>포스파티딜세린 가격 비교 계산기</h3><p>제품 가격을 비교하는 도구입니다.</p><a class="go" href="https://hoonkj.github.io/ps-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>산정특례 병원비 절감액 계산기</h3><p>병원비 부담 절감액을 추정합니다.</p><a class="go" href="https://hoonkj.github.io/medical-cost-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>실업급여 예상액 계산기</h3><p>실업급여 예상 지급액을 확인합니다.</p><a class="go" href="https://hoonkj.github.io/unemployment-benefit-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>국민연금 전 생활비 계산기</h3><p>연금 수령 전 필요한 생활비를 추정합니다.</p><a class="go" href="https://hoonkj.github.io/pension-living-cost-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>자동차 할부 계산기</h3><p>월 납입금과 이자 부담을 추정합니다.</p><a class="go" href="https://hoonkj.github.io/car-loan-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>주식 평단가 계산기</h3><p>추가 매수 후 평균 매입 단가를 계산합니다.</p><a class="go" href="https://hoonkj.github.io/stock-average-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>3.3% 세금 계산기</h3><p>원천징수액과 실수령액을 추정합니다.</p><a class="go" href="https://hoonkj.github.io/33-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>보험료 절약 계산기</h3><p>보험료 절약 가능 금액을 추정합니다.</p><a class="go" href="https://hoonkj.github.io/insurance-savings-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활비</span><h3>겨울철 난방비 절약 계산기</h3><p>난방비 절약액을 추정합니다.</p><a class="go" href="https://hoonkj.github.io/heating-savings-calculator/">도구 열기</a></article><article class="item"><span class="tag">생활기기</span><h3>스마트폰 요금 비교</h3><p>통신 요금 비교 도구</p><span class="pending">연결 준비 중</span></article><article class="item"><span class="tag">KC 인증</span><h3>KC 인증 대상 확인</h3><p>제품별 인증 대상 확인 보조 도구</p><span class="pending">연결 준비 중</span></article><article class="item"><span class="tag">KC 인증</span><h3>시험·검사 체크리스트</h3><p>인증 준비 항목 확인 도구</p><span class="pending">연결 준비 중</span></article></div><section class="links"><h2>함께 보면 좋은 생활 정보</h2><a href="https://blog.naver.com/body-signal">몸이보내는신호</a><a href="https://blog.naver.com/life50lab">50대 생활비 연구소</a><a href="https://dailydevicefix.com">생활기기 해결노트</a><p>건강 및 생활비 관련 계산 결과는 참고용이며, 진단이나 공식 지급액을 대신하지 않습니다.</p></section></main><footer>생활 계산기 연구소 V3.1 · 무료 정보 안내<br>검색어와 계산기 입력값은 분석용으로 전송하지 않습니다. 연결된 사이트의 개인정보 처리 방식은 해당 사이트에서 확인하세요.<br><details id="analytics-info" style="max-width:760px;margin:16px auto;text-align:left;background:white;padding:16px;border-radius:12px"><summary>방문 통계 및 개인정보 안내</summary><p>동의하신 경우에만 Google Analytics를 사용하여 방문 및 일부 비민감 계산기 링크 클릭 통계를 수집합니다. 쿠키, 기기·브라우저 정보, 접속 정보 등이 Google에서 처리될 수 있습니다. 건강·병원비 관련 도구 및 개인 금융 관련 도구의 개별 클릭, 검색어 및 계산기 입력값은 추적하지 않습니다. 광고 개인 최적화는 사용하지 않도록 설정합니다. 동의하지 않아도 모든 도구를 이용할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 처리 안내</a></p><button type="button" id="analytics-settings">방문 통계 설정 변경</button></details></footer><script>
-// 각 계산기의 실제 공개 주소를 마지막 따옴표 안에 입력하세요. 빈 주소는 연결 준비 중으로 표시됩니다.
-const data=[
-  [
-    "생활비",
-    "2027 월급·연봉 실수령액 계산기",
-    "세전 급여와 예상 공제액으로 실수령액을 추정합니다.",
-    "https://hoonkj.github.io/salary-calculator/"
-  ],
-  [
-    "생활비",
-    "퇴직금 계산기",
-    "재직기간과 평균임금으로 예상 퇴직금을 계산합니다.",
-    "https://hoonkj.github.io/severance-pay-calculator/"
-  ],
-  [
-    "생활비",
-    "2027 최저시급·월급 계산기",
-    "시급과 주휴수당을 반영한 세전 급여를 계산합니다.",
-    "https://hoonkj.github.io/minimum-wage-calculator/"
-  ],
-  [
-    "생활비",
-    "대출이자 계산기",
-    "세 가지 상환 방식의 월 납입금과 총이자를 비교합니다.",
-    "https://hoonkj.github.io/loan-interest-calculator/"
-  ],
-  [
-    "생활비",
-    "예금·적금 이자 계산기",
-    "단리·복리 및 세후 만기 수령액을 비교합니다.",
-    "https://hoonkj.github.io/savings-calculator/"
-  ],
-  [
-    "생활기기",
-    "전기요금·가전제품 전기세 계산기",
-    "주택용 누진요금과 가전제품 추가 전기료를 추정합니다.",
-    "https://hoonkj.github.io/electricity-calculator/"
-  ],
-  [
-    "생활비",
-    "아파트 평수 계산기",
-    "제곱미터와 평을 변환하고 전용률을 계산합니다.",
-    "https://hoonkj.github.io/area-calculator/"
-  ],
-  [
-    "건강",
-    "하루 물 섭취량 계산기",
-    "성별과 나이에 따른 수분 섭취 참고 기준을 오늘 마신 양과 비교합니다.",
-    "https://hoonkj.github.io/body-signal-health/"
-  ],
-  [
-    "건강",
-    "BMI 비만도 계산기",
-    "키와 체중으로 체질량지수를 확인합니다.",
-    "https://hoonkj.github.io/bmi-calculator/"
-  ],
-  [
-    "건강",
-    "LDL 콜레스테롤 수치 확인기",
-    "LDL 콜레스테롤 수치를 확인하는 참고 도구입니다.",
-    "https://hoonkj.github.io/ldl-checker/"
-  ],
-  [
-    "건강",
-    "대변 형태 7단계 확인기",
-    "브리스톨 대변 형태를 확인합니다.",
-    "https://hoonkj.github.io/bristol-stool-check/"
-  ],
-  [
-    "건강",
-    "알코올 섭취량 계산기",
-    "알코올 섭취량을 확인합니다.",
-    "https://hoonkj.github.io/alcohol-calculator/"
-  ],
-  [
-    "건강",
-    "포스파티딜세린 가격 비교 계산기",
-    "제품 가격을 비교하는 도구입니다.",
-    "https://hoonkj.github.io/ps-calculator/"
-  ],
-  [
-    "생활비",
-    "산정특례 병원비 절감액 계산기",
-    "병원비 부담 절감액을 추정합니다.",
-    "https://hoonkj.github.io/medical-cost-calculator/"
-  ],
-  [
-    "생활비",
-    "실업급여 예상액 계산기",
-    "실업급여 예상 지급액을 확인합니다.",
-    "https://hoonkj.github.io/unemployment-benefit-calculator/"
-  ],
-  [
-    "생활비",
-    "국민연금 전 생활비 계산기",
-    "연금 수령 전 필요한 생활비를 추정합니다.",
-    "https://hoonkj.github.io/pension-living-cost-calculator/"
-  ],
-  [
-    "생활비",
-    "자동차 할부 계산기",
-    "월 납입금과 이자 부담을 추정합니다.",
-    "https://hoonkj.github.io/car-loan-calculator/"
-  ],
-  [
-    "생활비",
-    "주식 평단가 계산기",
-    "추가 매수 후 평균 매입 단가를 계산합니다.",
-    "https://hoonkj.github.io/stock-average-calculator/"
-  ],
-  [
-    "생활비",
-    "3.3% 세금 계산기",
-    "원천징수액과 실수령액을 추정합니다.",
-    "https://hoonkj.github.io/33-calculator/"
-  ],
-  [
-    "생활비",
-    "보험료 절약 계산기",
-    "보험료 절약 가능 금액을 추정합니다.",
-    "https://hoonkj.github.io/insurance-savings-calculator/"
-  ],
-  [
-    "생활비",
-    "겨울철 난방비 절약 계산기",
-    "난방비 절약액을 추정합니다.",
-    "https://hoonkj.github.io/heating-savings-calculator/"
-  ],
-  [
-    "생활기기",
-    "스마트폰 요금 비교",
-    "통신 요금 비교 도구",
-    ""
-  ],
-  [
-    "KC 인증",
-    "KC 인증 대상 확인",
-    "제품별 인증 대상 확인 보조 도구",
-    ""
-  ],
-  [
-    "KC 인증",
-    "시험·검사 체크리스트",
-    "인증 준비 항목 확인 도구",
-    ""
-  ]
-];
-let active='전체';const cats=['전체','건강','생활비','생활기기','KC 인증'];const filters=document.querySelector('#filters'), list=document.querySelector('#tools'), search=document.querySelector('#search');
-function valid(url){try{return new URL(url).protocol==='https:'}catch{return false}}
-function render(){const q=search.value.trim().toLowerCase().replace(/\s/g,'');const items=data.filter(d=>(active==='전체'||d[0]===active)&&d.slice(0,3).join(' ').toLowerCase().replace(/\s/g,'').includes(q));list.replaceChildren();document.querySelector('#count').textContent=`${items.length}개 도구 · 연결 등록 ${items.filter(d=>valid(d[3])).length}개`;for(const [cat,name,desc,url] of items){const card=document.createElement('article');card.className='item';for(const [tag,cls,txt] of [['span','tag',cat],['h3','',name],['p','',desc]]){const e=document.createElement(tag);e.className=cls;e.textContent=txt;card.append(e);if(tag==='span'&&data.indexOf(items.find(d=>d[1]===name))<7){const mark=document.createElement('span');mark.className='new';mark.textContent='신규';e.append(mark)}}const e=document.createElement(valid(url)?'a':'span');e.className=valid(url)?'go':'pending';e.textContent=valid(url)?'도구 열기':'연결 준비 중';if(valid(url))e.href=url;card.append(e);list.append(card)}if(!items.length){const p=document.createElement('p');p.textContent='검색 결과가 없습니다. 다른 검색어를 입력해 주세요.';list.append(p)}}
-for(const cat of cats){const b=document.createElement('button');b.type='button';b.textContent=cat;b.setAttribute('aria-pressed',cat===active);b.onclick=()=>{active=cat;for(const el of filters.children)el.setAttribute('aria-pressed',el.textContent===active);render()};filters.append(b)}search.addEventListener('input',render);render();const portal='https://hoonkj.github.io/smart-life-tools/';const status=document.querySelector('#status');async function copyLink(){try{await navigator.clipboard.writeText(portal);status.textContent='주소를 복사했습니다.'}catch{window.prompt('주소를 복사하세요.',portal)}}document.querySelector('#copy').onclick=copyLink;document.querySelector('#share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'생활 계산기 연구소',url:portal})}catch(e){if(e.name!=='AbortError')copyLink()}}else copyLink()};</script><aside id="analytics-choice" hidden style="position:fixed;bottom:12px;left:12px;right:12px;max-width:680px;margin:auto;background:white;border:1px solid #bccbd4;border-radius:14px;padding:18px;box-shadow:0 4px 20px #153b5233;z-index:100"><strong>방문 통계 수집 안내</strong><p style="margin:8px 0;font-size:15px">사이트 개선을 위해 Google Analytics 방문 통계를 사용합니다. 동의는 선택 사항입니다. <a href="#analytics-info" id="analytics-more">상세 안내</a></p><button id="analytics-accept" type="button" style="background:#155d68;color:white">통계 수집 동의</button> <button id="analytics-reject" type="button">동의하지 않음</button></aside>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="배달 음식과 직접 조리 비용을 비교하고 1회, 월간, 연간 예상 절약액을 계산하는 무료 생활비 계산기입니다.">
+<title>배달 vs. 직접 조리 비용 비교기 | 생활 계산기 연구소</title>
+<style>
+:root{--ink:#22352d;--muted:#596c61;--line:#dce4dc;--bg:#f5f6f0;--green:#21684d;--green2:#4a9874;--warm:#a45333;--white:#fff}
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);line-height:1.55}body{margin:0;background:var(--bg)}button,input{font:inherit}a{color:inherit}
+header{background:#153e32;color:#fff;padding:30px 20px 35px}.head{max-width:1060px;margin:auto}.brand{font-size:14px;color:#c6e3d3;font-weight:700;text-decoration:none}.brand:hover{text-decoration:underline}h1{font-size:clamp(25px,4.4vw,39px);letter-spacing:-1.6px;line-height:1.25;margin:10px 0 9px}header p{margin:0;color:#d5e7dd;font-size:15px}
+main{max-width:1100px;margin:22px auto 42px;padding:0 20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px #153e3207}h2{font-size:21px;margin:0 0 12px;letter-spacing:-.7px}h3{font-size:16px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);margin:5px 0 12px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.field{margin:0 0 13px}label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}.unitbox{position:relative}.unitbox input{width:100%;min-width:0;border:1px solid #bdcbbf;background:white;color:var(--ink);border-radius:9px;height:45px;padding:9px 44px 9px 12px;font-weight:650;font-variant-numeric:tabular-nums}.unitbox span{position:absolute;right:12px;top:12px;color:var(--muted);font-size:13px;pointer-events:none}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #8bcbae;outline-offset:2px}input[aria-invalid=true]{border:2px solid #b43a29}.expense{padding:16px 13px 3px;border-radius:13px;margin-top:12px}.delivery{background:#fff4e8}.cook{background:#eef7ef}.delivery h3{color:#924928}.cook h3{color:#21684d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}button{border:1px solid #c0cfc3;border-radius:9px;background:white;color:var(--ink);padding:10px 14px;cursor:pointer;font-weight:700}.primary{background:var(--green);border-color:var(--green);color:white;flex:1}.primary:hover{background:#174f39}button:hover:not(.primary){background:#f0f5ef}
+.result{border-radius:14px;background:#e6f3e8;padding:18px;margin-bottom:16px}.result.reverse{background:#fff0e5}.result.neutral{background:#eff1ec}.result .label{font-size:14px;font-weight:700;color:var(--muted)}.result strong{font-size:clamp(29px,5vw,43px);display:block;color:var(--green);line-height:1.25;margin:5px 0;letter-spacing:-1px;overflow-wrap:anywhere}.reverse strong{color:var(--warm)}.neutral strong{color:var(--ink)}.result p{font-size:13px;margin:0;color:#435a4b}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}.metric{padding:12px;background:#f4f6f2;border-radius:10px;min-width:0}.metric small{display:block;color:var(--muted);font-size:12px}.metric b{font-size:19px;display:block;margin-top:3px;overflow-wrap:anywhere;letter-spacing:-.5px}.chart{margin:14px 0 19px}.barlabel{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin:8px 0 5px}.barlabel b{font-variant-numeric:tabular-nums}.track{background:#eef1e9;border-radius:8px;height:17px;overflow:hidden}.fill{height:100%;min-width:0;border-radius:8px;transition:width .25s ease}.fill.deliveryfill{background:#c57a50}.fill.cookfill{background:#45946b}table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #e5ebe4;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:28%}th{font-size:12px;color:var(--muted)}tfoot td{font-weight:700}.note{font-size:12px;color:var(--muted);margin:12px 0 0}.error{padding:12px 14px;background:#fff1eb;border-radius:9px;color:#8b3022;font-size:14px}.info{margin-top:18px}.info p{margin:6px 0;font-size:14px;color:#46584d}.info ul{padding-left:22px;margin:8px 0 0;color:#46584d;font-size:14px}.info li{margin:5px 0}footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}footer a{font-weight:700}
+[hidden]{display:none!important}@media(max-width:760px){header{padding:25px 17px}main{padding:0 12px;margin-top:15px}.layout{grid-template-columns:1fr}.panel{padding:17px}.expense{padding:13px 10px 2px}}@media(max-width:350px){.row,.metrics{grid-template-columns:1fr}table{font-size:12px}th,td{padding:8px 2px}}@media(prefers-reduced-motion:reduce){.fill{transition:none}}@media print{header{background:#fff!important;color:#000;padding:10px 0}header p,.brand{color:#222}.layout{display:block}.panel{box-shadow:none;margin-bottom:10px;break-inside:avoid}.actions,footer a{display:none}main{margin:0;padding:0}.fill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">생활 계산기 연구소</a><h1>배달 vs. 직접 조리 비용 비교기</h1><p>같은 인원, 같은 식사 횟수를 기준으로 실제 지출 차이를 비교해 보세요.</p></div></header>
+<main>
+<div class="layout">
+<section class="panel" aria-labelledby="inputTitle"><h2 id="inputTitle">식사 비용 입력</h2>
+<form id="form" novalidate>
+<div class="row">
+<div class="field"><label for="people">식사 인원</label><div class="unitbox"><input id="people" type="number" inputmode="numeric" min="1" max="100" step="1" value="2" required><span>명</span></div></div>
+<div class="field"><label for="times">한 달 비교할 식사 횟수</label><div class="unitbox"><input id="times" type="number" inputmode="numeric" min="0" max="1000" step="1" value="8" required><span>회</span></div></div>
+</div>
+<p class="hint">배달 1회를 직접 조리 1회로 바꾼다고 가정합니다. 아래 금액은 식사 인원 전체의 1회 비용입니다.</p>
+<div class="expense delivery"><h3>배달 음식</h3>
+<div class="row">
+<div class="field"><label for="food">음식 주문 금액</label><div class="unitbox"><input id="food" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="24000" required><span>원</span></div></div>
+<div class="field"><label for="deliveryFee">배달비 및 기타 수수료</label><div class="unitbox"><input id="deliveryFee" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="3000" required><span>원</span></div></div>
+<div class="field"><label for="discount">쿠폰·할인 금액</label><div class="unitbox"><input id="discount" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="2000" required><span>원</span></div></div>
+</div></div>
+<div class="expense cook"><h3>직접 조리</h3>
+<div class="row">
+<div class="field"><label for="ingredients">실제 사용한 식재료비</label><div class="unitbox"><input id="ingredients" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="10500" required><span>원</span></div></div>
+<div class="field"><label for="seasoning">양념·소모품 비용</label><div class="unitbox"><input id="seasoning" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="1000" required><span>원</span></div></div>
+<div class="field"><label for="utilities">가스·전기·수도 비용</label><div class="unitbox"><input id="utilities" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="500" required><span>원</span></div></div>
+</div><p class="hint">식재료를 여러 끼에 사용하는 경우 이번 식사에 사용한 양만 계산하세요.</p></div>
+<div class="actions"><button type="submit" class="primary">비용 비교하기</button><button type="reset">예시값 복원</button></div>
+</form></section>
+<section class="panel" aria-labelledby="resultTitle"><h2 id="resultTitle">비용 비교 결과</h2>
+<p class="error" id="error" role="alert" hidden></p>
+<noscript><p class="error">계산하려면 브라우저에서 JavaScript를 활성화하세요.</p></noscript>
+<div id="results" aria-live="polite">
+<div class="result" id="hero"><div class="label" id="headline">직접 조리 시 월 예상 절약액</div><strong id="monthlySaving">104,000원</strong><p id="heroDetails">월 8회, 2인 식사 기준</p></div>
+<div class="metrics">
+<div class="metric"><small id="annualLabel">연간 예상 절약액</small><b id="annualSaving">1,248,000원</b></div>
+<div class="metric"><small id="rateLabel">배달 대비 비용 절감률</small><b id="savingRate">52.0%</b></div>
+</div>
+<h3>한 달 식사 비용 비교</h3>
+<div class="chart">
+<div class="barlabel"><span>배달 음식</span><b id="deliveryMonth">200,000원</b></div><div class="track"><div id="deliveryBar" class="fill deliveryfill" style="width:100%"></div></div>
+<div class="barlabel"><span>직접 조리</span><b id="cookMonth">96,000원</b></div><div class="track"><div id="cookBar" class="fill cookfill" style="width:48%"></div></div>
+</div>
+<table><thead><tr><th scope="col">비교 기준</th><th scope="col">배달</th><th scope="col">직접 조리</th><th scope="col" id="differenceHeader">절약액</th></tr></thead>
+<tbody id="comparison"></tbody></table>
+<p class="note" id="formula">연간 비용은 월간 비용 × 12개월로 환산합니다.</p>
+<div class="actions"><button type="button" id="print">인쇄·PDF 저장</button><button type="button" id="copy">결과 복사</button></div><p class="note" id="copyStatus" role="status"></p>
+</div></section></div>
+<section class="panel info"><h2>계산 기준과 활용 방법</h2>
+<ul><li>배달 비용 = 주문 금액 + 배달비·수수료 − 할인 금액</li><li>직접 조리 비용 = 실제 사용 식재료비 + 양념·소모품비 + 에너지·수도 비용</li><li>절약액 = (배달 1회 비용 − 조리 1회 비용) × 식사 횟수</li><li>같은 양과 인원의 식사를 비교하며, 조리와 장보기 등 개인 시간의 비용은 포함하지 않습니다.</li></ul>
+<p>입력한 예시 금액은 평균 물가가 아닌 임의의 예시입니다. 실제 영수증을 기준으로 입력하면 가정의 지출 계획을 세울 때 활용할 수 있습니다. 연간 금액은 같은 비용과 식사 횟수가 12개월 유지된다는 가정의 추정치입니다.</p></section>
+</main><footer>생활 계산기 연구소 · 입력값은 서버로 전송하지 않습니다. <a href="https://hoonkj.github.io/smart-life-tools/">다른 생활 계산기 보기</a></footer>
 <script>
-(()=>{
- const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
- const panel=document.getElementById('analytics-choice');
- const portal='https://hoonkj.github.io/smart-life-tools/';
- let choice=null, started=false;
- try{choice=localStorage.getItem(key)}catch(e){}
- window['ga-disable-'+id]=choice!=='yes';
- function start(){if(started)return;started=true;window['ga-disable-'+id]=false;
- window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
- gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
- gtag('js',new Date());
- let ref='';try{if(document.referrer)ref=new URL(document.referrer).origin+'/'}catch(e){}
- const params=new URLSearchParams(location.search);const campaign={};
- const allowed={utm_source:['threads','naver','instagram','google'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
- for(const [k,values] of Object.entries(allowed)){const v=params.get(k);if(values.includes(v))campaign[k]=v;}
- const qs=new URLSearchParams(campaign).toString();
- gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:portal+(qs?'?'+qs:''),page_referrer:ref,page_title:'생활 계산기 연구소'});
- const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag);
- }
- function setChoice(v){choice=v;try{localStorage.setItem(key,v)}catch(e){}panel.hidden=true;
- if(v==='yes'){window['ga-disable-'+id]=false;if(started)gtag('consent','update',{analytics_storage:'granted'});else start();}
- else{window['ga-disable-'+id]=true;if(started){gtag('consent','update',{analytics_storage:'denied'});location.reload();}}
- }
- document.getElementById('analytics-accept').onclick=()=>setChoice('yes');document.getElementById('analytics-reject').onclick=()=>setChoice('no');
- document.getElementById('analytics-settings').onclick=()=>{panel.hidden=false};
- document.getElementById('analytics-more').onclick=()=>{document.getElementById('analytics-info').open=true;panel.hidden=true};
- if(choice==='yes')start();else if(choice!=='no')panel.hidden=false;
- const safe=new Set(['area-calculator','electricity-calculator','heating-savings-calculator']);
- document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||choice!=='yes'||!started)return;if(!a.closest('#tools,.quick'))return;let u;try{u=new URL(a.href)}catch(e){return}if(u.origin!=='https://hoonkj.github.io')return;const slug=u.pathname.split('/').filter(Boolean)[0];if(!safe.has(slug))return;gtag('event','calculator_click',{calculator_id:slug,link_position:a.closest('.quick')?'recommended':'list'});});
-})();
-</script></body></html>
+'use strict';
+const $=id=>document.getElementById(id);
+const ids=['people','times','food','deliveryFee','discount','ingredients','seasoning','utilities'];
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calculate(x){
+ const delivery=x.food+x.deliveryFee-x.discount;
+ const cook=x.ingredients+x.seasoning+x.utilities;
+ const delta=delivery-cook, months=x.times;
+ return {delivery,cook,delta,deliveryMonth:delivery*months,cookMonth:cook*months,monthly:delta*months,annual:delta*months*12,rate:delta>0&&delivery>0?delta/delivery*100:delta<0&&cook>0?-delta/cook*100:delta===0?0:null};
+}
+function read(){
+ let valid=true; const x={};
+ for(const id of ids){const el=$(id);const value=el.valueAsNumber;const ok=Number.isSafeInteger(value)&&value>=Number(el.min)&&value<=Number(el.max);el.setAttribute('aria-invalid',String(!ok));valid=valid&&ok;x[id]=value;}
+ if(!valid)return {error:'모든 항목을 허용 범위 내의 정수로 입력해 주세요. 식사 인원은 1명 이상이어야 합니다.'};
+ if(x.discount>x.food+x.deliveryFee){$('discount').setAttribute('aria-invalid','true');return {error:'할인 금액은 주문 금액과 배달비·수수료의 합계보다 클 수 없습니다.'};}
+ return x;
+}
+let lastText='';
+function render(){
+ const x=read();$('copyStatus').textContent='';
+ if(x.error){$('error').textContent=x.error;$('error').hidden=false;$('results').hidden=true;lastText='';return;}
+ $('error').hidden=true;$('results').hidden=false;
+ const c=calculate(x);const cheaper=c.delta>0?'직접 조리':c.delta<0?'배달':'동일';
+ $('hero').className='result'+(c.monthly===0?' neutral':c.monthly<0?' reverse':'');
+ $('headline').textContent=c.monthly===0?'월간 비용 차이':cheaper+' 시 월 예상 절약액';
+ $('monthlySaving').textContent=won(Math.abs(c.monthly));
+ $('heroDetails').textContent=x.times===0?'월 식사 횟수가 0회입니다. 1회 비용은 아래에서 확인하세요.':c.delta===0?'두 방식의 비용이 같습니다.':'월 '+x.times+'회 · '+x.people+'인 식사 기준';
+ $('annualSaving').textContent=won(Math.abs(c.annual));
+ $('rateLabel').textContent=c.delta<0?'직접 조리 대비 배달 절감률':'배달 대비 조리 절감률';
+ $('savingRate').textContent=c.rate===null?'—':c.rate.toFixed(1)+'%';
+ $('deliveryMonth').textContent=won(c.deliveryMonth);$('cookMonth').textContent=won(c.cookMonth);
+ const max=Math.max(c.deliveryMonth,c.cookMonth,1);
+ $('deliveryBar').style.width=(c.deliveryMonth/max*100)+'%';$('cookBar').style.width=(c.cookMonth/max*100)+'%';
+ $('differenceHeader').textContent=c.delta===0?'차이':cheaper+' 절약액';
+ const rows=[['1인 1회',c.delivery/x.people,c.cook/x.people],['전체 1회',c.delivery,c.cook],['한 달',c.deliveryMonth,c.cookMonth],['1년',c.deliveryMonth*12,c.cookMonth*12]];
+ $('comparison').replaceChildren();
+ for(const [label,a,b] of rows){const tr=document.createElement('tr');const th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);for(const n of [a,b,Math.abs(a-b)]){const td=document.createElement('td');td.textContent=won(n);tr.append(td);}$('comparison').append(tr);}
+ lastText=['배달 vs. 직접 조리 비용 비교',x.people+'인, 월 '+x.times+'회','배달 1회 '+won(c.delivery),'직접 조리 1회 '+won(c.cook),'월 배달 '+won(c.deliveryMonth)+' / 조리 '+won(c.cookMonth),c.delta===0?'동일 비용':cheaper+' 선택 시 월 '+won(Math.abs(c.monthly))+' · 연 '+won(Math.abs(c.annual))+' 예상 절약'].join('\n');
+}
+$('form').addEventListener('input',render);
+$('form').addEventListener('submit',e=>{e.preventDefault();render();if(innerWidth<=760&&!$('results').hidden)$('resultTitle').scrollIntoView({behavior:'smooth',block:'start'});});
+$('form').addEventListener('reset',()=>setTimeout(render,0));
+$('print').addEventListener('click',()=>window.print());
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);$('copyStatus').textContent='계산 결과를 복사했습니다.';}catch{const box=document.createElement('textarea');box.value=lastText;box.setAttribute('readonly','');box.style.position='fixed';box.style.left='-9999px';document.body.append(box);box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();$('copyStatus').textContent=ok?'계산 결과를 복사했습니다.':'복사할 수 없습니다. 인쇄·PDF 저장을 이용해 주세요.';}});
+render();
+</script>
+</body></html>
