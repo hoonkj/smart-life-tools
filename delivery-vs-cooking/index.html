@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="배달 음식과 직접 조리 비용을 비교하고 1회, 월간, 연간 예상 절약액을 계산하는 무료 생활비 계산기입니다.">
+<title>배달 vs. 직접 조리 비용 비교기 | 생활 계산기 연구소</title>
+<style>
+:root{--ink:#22352d;--muted:#596c61;--line:#dce4dc;--bg:#f5f6f0;--green:#21684d;--green2:#4a9874;--warm:#a45333;--white:#fff}
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);line-height:1.55}body{margin:0;background:var(--bg)}button,input{font:inherit}a{color:inherit}
+header{background:#153e32;color:#fff;padding:30px 20px 35px}.head{max-width:1060px;margin:auto}.brand{font-size:14px;color:#c6e3d3;font-weight:700;text-decoration:none}.brand:hover{text-decoration:underline}h1{font-size:clamp(25px,4.4vw,39px);letter-spacing:-1.6px;line-height:1.25;margin:10px 0 9px}header p{margin:0;color:#d5e7dd;font-size:15px}
+main{max-width:1100px;margin:22px auto 42px;padding:0 20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px #153e3207}h2{font-size:21px;margin:0 0 12px;letter-spacing:-.7px}h3{font-size:16px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);margin:5px 0 12px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.field{margin:0 0 13px}label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}.unitbox{position:relative}.unitbox input{width:100%;min-width:0;border:1px solid #bdcbbf;background:white;color:var(--ink);border-radius:9px;height:45px;padding:9px 44px 9px 12px;font-weight:650;font-variant-numeric:tabular-nums}.unitbox span{position:absolute;right:12px;top:12px;color:var(--muted);font-size:13px;pointer-events:none}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #8bcbae;outline-offset:2px}input[aria-invalid=true]{border:2px solid #b43a29}.expense{padding:16px 13px 3px;border-radius:13px;margin-top:12px}.delivery{background:#fff4e8}.cook{background:#eef7ef}.delivery h3{color:#924928}.cook h3{color:#21684d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}button{border:1px solid #c0cfc3;border-radius:9px;background:white;color:var(--ink);padding:10px 14px;cursor:pointer;font-weight:700}.primary{background:var(--green);border-color:var(--green);color:white;flex:1}.primary:hover{background:#174f39}button:hover:not(.primary){background:#f0f5ef}
+.result{border-radius:14px;background:#e6f3e8;padding:18px;margin-bottom:16px}.result.reverse{background:#fff0e5}.result.neutral{background:#eff1ec}.result .label{font-size:14px;font-weight:700;color:var(--muted)}.result strong{font-size:clamp(29px,5vw,43px);display:block;color:var(--green);line-height:1.25;margin:5px 0;letter-spacing:-1px;overflow-wrap:anywhere}.reverse strong{color:var(--warm)}.neutral strong{color:var(--ink)}.result p{font-size:13px;margin:0;color:#435a4b}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}.metric{padding:12px;background:#f4f6f2;border-radius:10px;min-width:0}.metric small{display:block;color:var(--muted);font-size:12px}.metric b{font-size:19px;display:block;margin-top:3px;overflow-wrap:anywhere;letter-spacing:-.5px}.chart{margin:14px 0 19px}.barlabel{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin:8px 0 5px}.barlabel b{font-variant-numeric:tabular-nums}.track{background:#eef1e9;border-radius:8px;height:17px;overflow:hidden}.fill{height:100%;min-width:0;border-radius:8px;transition:width .25s ease}.fill.deliveryfill{background:#c57a50}.fill.cookfill{background:#45946b}table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #e5ebe4;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:28%}th{font-size:12px;color:var(--muted)}tfoot td{font-weight:700}.note{font-size:12px;color:var(--muted);margin:12px 0 0}.error{padding:12px 14px;background:#fff1eb;border-radius:9px;color:#8b3022;font-size:14px}.info{margin-top:18px}.info p{margin:6px 0;font-size:14px;color:#46584d}.info ul{padding-left:22px;margin:8px 0 0;color:#46584d;font-size:14px}.info li{margin:5px 0}footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}footer a{font-weight:700}
+[hidden]{display:none!important}@media(max-width:760px){header{padding:25px 17px}main{padding:0 12px;margin-top:15px}.layout{grid-template-columns:1fr}.panel{padding:17px}.expense{padding:13px 10px 2px}}@media(max-width:350px){.row,.metrics{grid-template-columns:1fr}table{font-size:12px}th,td{padding:8px 2px}}@media(prefers-reduced-motion:reduce){.fill{transition:none}}@media print{header{background:#fff!important;color:#000;padding:10px 0}header p,.brand{color:#222}.layout{display:block}.panel{box-shadow:none;margin-bottom:10px;break-inside:avoid}.actions,footer a{display:none}main{margin:0;padding:0}.fill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">생활 계산기 연구소</a><h1>배달 vs. 직접 조리 비용 비교기</h1><p>같은 인원, 같은 식사 횟수를 기준으로 실제 지출 차이를 비교해 보세요.</p></div></header>
+<main>
+<div class="layout">
+<section class="panel" aria-labelledby="inputTitle"><h2 id="inputTitle">식사 비용 입력</h2>
+<form id="form" novalidate>
+<div class="row">
+<div class="field"><label for="people">식사 인원</label><div class="unitbox"><input id="people" type="number" inputmode="numeric" min="1" max="100" step="1" value="2" required><span>명</span></div></div>
+<div class="field"><label for="times">한 달 비교할 식사 횟수</label><div class="unitbox"><input id="times" type="number" inputmode="numeric" min="0" max="1000" step="1" value="8" required><span>회</span></div></div>
+</div>
+<p class="hint">배달 1회를 직접 조리 1회로 바꾼다고 가정합니다. 아래 금액은 식사 인원 전체의 1회 비용입니다.</p>
+<div class="expense delivery"><h3>배달 음식</h3>
+<div class="row">
+<div class="field"><label for="food">음식 주문 금액</label><div class="unitbox"><input id="food" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="24000" required><span>원</span></div></div>
+<div class="field"><label for="deliveryFee">배달비 및 기타 수수료</label><div class="unitbox"><input id="deliveryFee" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="3000" required><span>원</span></div></div>
+<div class="field"><label for="discount">쿠폰·할인 금액</label><div class="unitbox"><input id="discount" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="2000" required><span>원</span></div></div>
+</div></div>
+<div class="expense cook"><h3>직접 조리</h3>
+<div class="row">
+<div class="field"><label for="ingredients">실제 사용한 식재료비</label><div class="unitbox"><input id="ingredients" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="10500" required><span>원</span></div></div>
+<div class="field"><label for="seasoning">양념·소모품 비용</label><div class="unitbox"><input id="seasoning" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="1000" required><span>원</span></div></div>
+<div class="field"><label for="utilities">가스·전기·수도 비용</label><div class="unitbox"><input id="utilities" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="500" required><span>원</span></div></div>
+</div><p class="hint">식재료를 여러 끼에 사용하는 경우 이번 식사에 사용한 양만 계산하세요.</p></div>
+<div class="actions"><button type="submit" class="primary">비용 비교하기</button><button type="reset">예시값 복원</button></div>
+</form></section>
+<section class="panel" aria-labelledby="resultTitle"><h2 id="resultTitle">비용 비교 결과</h2>
+<p class="error" id="error" role="alert" hidden></p>
+<noscript><p class="error">계산하려면 브라우저에서 JavaScript를 활성화하세요.</p></noscript>
+<div id="results" aria-live="polite">
+<div class="result" id="hero"><div class="label" id="headline">직접 조리 시 월 예상 절약액</div><strong id="monthlySaving">104,000원</strong><p id="heroDetails">월 8회, 2인 식사 기준</p></div>
+<div class="metrics">
+<div class="metric"><small id="annualLabel">연간 예상 절약액</small><b id="annualSaving">1,248,000원</b></div>
+<div class="metric"><small id="rateLabel">배달 대비 비용 절감률</small><b id="savingRate">52.0%</b></div>
+</div>
+<h3>한 달 식사 비용 비교</h3>
+<div class="chart">
+<div class="barlabel"><span>배달 음식</span><b id="deliveryMonth">200,000원</b></div><div class="track"><div id="deliveryBar" class="fill deliveryfill" style="width:100%"></div></div>
+<div class="barlabel"><span>직접 조리</span><b id="cookMonth">96,000원</b></div><div class="track"><div id="cookBar" class="fill cookfill" style="width:48%"></div></div>
+</div>
+<table><thead><tr><th scope="col">비교 기준</th><th scope="col">배달</th><th scope="col">직접 조리</th><th scope="col" id="differenceHeader">절약액</th></tr></thead>
+<tbody id="comparison"></tbody></table>
+<p class="note" id="formula">연간 비용은 월간 비용 × 12개월로 환산합니다.</p>
+<div class="actions"><button type="button" id="print">인쇄·PDF 저장</button><button type="button" id="copy">결과 복사</button></div><p class="note" id="copyStatus" role="status"></p>
+</div></section></div>
+<section class="panel info"><h2>계산 기준과 활용 방법</h2>
+<ul><li>배달 비용 = 주문 금액 + 배달비·수수료 − 할인 금액</li><li>직접 조리 비용 = 실제 사용 식재료비 + 양념·소모품비 + 에너지·수도 비용</li><li>절약액 = (배달 1회 비용 − 조리 1회 비용) × 식사 횟수</li><li>같은 양과 인원의 식사를 비교하며, 조리와 장보기 등 개인 시간의 비용은 포함하지 않습니다.</li></ul>
+<p>입력한 예시 금액은 평균 물가가 아닌 임의의 예시입니다. 실제 영수증을 기준으로 입력하면 가정의 지출 계획을 세울 때 활용할 수 있습니다. 연간 금액은 같은 비용과 식사 횟수가 12개월 유지된다는 가정의 추정치입니다.</p></section>
+</main><footer>생활 계산기 연구소 · 입력값은 서버로 전송하지 않습니다. <a href="https://hoonkj.github.io/smart-life-tools/">다른 생활 계산기 보기</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ids=['people','times','food','deliveryFee','discount','ingredients','seasoning','utilities'];
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calculate(x){
+ const delivery=x.food+x.deliveryFee-x.discount;
+ const cook=x.ingredients+x.seasoning+x.utilities;
+ const delta=delivery-cook, months=x.times;
+ return {delivery,cook,delta,deliveryMonth:delivery*months,cookMonth:cook*months,monthly:delta*months,annual:delta*months*12,rate:delta>0&&delivery>0?delta/delivery*100:delta<0&&cook>0?-delta/cook*100:delta===0?0:null};
+}
+function read(){
+ let valid=true; const x={};
+ for(const id of ids){const el=$(id);const value=el.valueAsNumber;const ok=Number.isSafeInteger(value)&&value>=Number(el.min)&&value<=Number(el.max);el.setAttribute('aria-invalid',String(!ok));valid=valid&&ok;x[id]=value;}
+ if(!valid)return {error:'모든 항목을 허용 범위 내의 정수로 입력해 주세요. 식사 인원은 1명 이상이어야 합니다.'};
+ if(x.discount>x.food+x.deliveryFee){$('discount').setAttribute('aria-invalid','true');return {error:'할인 금액은 주문 금액과 배달비·수수료의 합계보다 클 수 없습니다.'};}
+ return x;
+}
+let lastText='';
+function render(){
+ const x=read();$('copyStatus').textContent='';
+ if(x.error){$('error').textContent=x.error;$('error').hidden=false;$('results').hidden=true;lastText='';return;}
+ $('error').hidden=true;$('results').hidden=false;
+ const c=calculate(x);const cheaper=c.delta>0?'직접 조리':c.delta<0?'배달':'동일';
+ $('hero').className='result'+(c.monthly===0?' neutral':c.monthly<0?' reverse':'');
+ $('headline').textContent=c.monthly===0?'월간 비용 차이':cheaper+' 시 월 예상 절약액';
+ $('monthlySaving').textContent=won(Math.abs(c.monthly));
+ $('heroDetails').textContent=x.times===0?'월 식사 횟수가 0회입니다. 1회 비용은 아래에서 확인하세요.':c.delta===0?'두 방식의 비용이 같습니다.':'월 '+x.times+'회 · '+x.people+'인 식사 기준';
+ $('annualSaving').textContent=won(Math.abs(c.annual));
+ $('rateLabel').textContent=c.delta<0?'직접 조리 대비 배달 절감률':'배달 대비 조리 절감률';
+ $('savingRate').textContent=c.rate===null?'—':c.rate.toFixed(1)+'%';
+ $('deliveryMonth').textContent=won(c.deliveryMonth);$('cookMonth').textContent=won(c.cookMonth);
+ const max=Math.max(c.deliveryMonth,c.cookMonth,1);
+ $('deliveryBar').style.width=(c.deliveryMonth/max*100)+'%';$('cookBar').style.width=(c.cookMonth/max*100)+'%';
+ $('differenceHeader').textContent=c.delta===0?'차이':cheaper+' 절약액';
+ const rows=[['1인 1회',c.delivery/x.people,c.cook/x.people],['전체 1회',c.delivery,c.cook],['한 달',c.deliveryMonth,c.cookMonth],['1년',c.deliveryMonth*12,c.cookMonth*12]];
+ $('comparison').replaceChildren();
+ for(const [label,a,b] of rows){const tr=document.createElement('tr');const th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);for(const n of [a,b,Math.abs(a-b)]){const td=document.createElement('td');td.textContent=won(n);tr.append(td);}$('comparison').append(tr);}
+ lastText=['배달 vs. 직접 조리 비용 비교',x.people+'인, 월 '+x.times+'회','배달 1회 '+won(c.delivery),'직접 조리 1회 '+won(c.cook),'월 배달 '+won(c.deliveryMonth)+' / 조리 '+won(c.cookMonth),c.delta===0?'동일 비용':cheaper+' 선택 시 월 '+won(Math.abs(c.monthly))+' · 연 '+won(Math.abs(c.annual))+' 예상 절약'].join('\n');
+}
+$('form').addEventListener('input',render);
+$('form').addEventListener('submit',e=>{e.preventDefault();render();if(innerWidth<=760&&!$('results').hidden)$('resultTitle').scrollIntoView({behavior:'smooth',block:'start'});});
+$('form').addEventListener('reset',()=>setTimeout(render,0));
+$('print').addEventListener('click',()=>window.print());
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);$('copyStatus').textContent='계산 결과를 복사했습니다.';}catch{const box=document.createElement('textarea');box.value=lastText;box.setAttribute('readonly','');box.style.position='fixed';box.style.left='-9999px';document.body.append(box);box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();$('copyStatus').textContent=ok?'계산 결과를 복사했습니다.':'복사할 수 없습니다. 인쇄·PDF 저장을 이용해 주세요.';}});
+render();
+</script>
+</body></html>
