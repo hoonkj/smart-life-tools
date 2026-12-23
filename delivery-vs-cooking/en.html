@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare delivery and home cooking costs per meal, per person, per month and per year. Free calculator with no signup.">
+<title>Delivery vs Home Cooking Cost Calculator | Smart Life Tools</title>
+<style>
+:root{--ink:#22352d;--muted:#596c61;--line:#dce4dc;--bg:#f5f6f0;--green:#21684d;--green2:#4a9874;--warm:#a45333;--white:#fff}
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);line-height:1.55}body{margin:0;background:var(--bg)}button,input{font:inherit}a{color:inherit}
+header{background:#153e32;color:#fff;padding:30px 20px 35px}.head{max-width:1060px;margin:auto}.brand{font-size:14px;color:#c6e3d3;font-weight:700;text-decoration:none}.brand:hover{text-decoration:underline}h1{font-size:clamp(25px,4.4vw,39px);letter-spacing:-1.6px;line-height:1.25;margin:10px 0 9px}header p{margin:0;color:#d5e7dd;font-size:15px}
+main{max-width:1100px;margin:22px auto 42px;padding:0 20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px #153e3207}h2{font-size:21px;margin:0 0 12px;letter-spacing:-.7px}h3{font-size:16px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);margin:5px 0 12px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.field{margin:0 0 13px}label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}.unitbox{position:relative}.unitbox input{width:100%;min-width:0;border:1px solid #bdcbbf;background:white;color:var(--ink);border-radius:9px;height:45px;padding:9px 44px 9px 12px;font-weight:650;font-variant-numeric:tabular-nums}.unitbox span{position:absolute;right:12px;top:12px;color:var(--muted);font-size:13px;pointer-events:none}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #8bcbae;outline-offset:2px}input[aria-invalid=true]{border:2px solid #b43a29}.expense{padding:16px 13px 3px;border-radius:13px;margin-top:12px}.delivery{background:#fff4e8}.cook{background:#eef7ef}.delivery h3{color:#924928}.cook h3{color:#21684d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}button{border:1px solid #c0cfc3;border-radius:9px;background:white;color:var(--ink);padding:10px 14px;cursor:pointer;font-weight:700}.primary{background:var(--green);border-color:var(--green);color:white;flex:1}.primary:hover{background:#174f39}button:hover:not(.primary){background:#f0f5ef}
+.result{border-radius:14px;background:#e6f3e8;padding:18px;margin-bottom:16px}.result.reverse{background:#fff0e5}.result.neutral{background:#eff1ec}.result .label{font-size:14px;font-weight:700;color:var(--muted)}.result strong{font-size:clamp(29px,5vw,43px);display:block;color:var(--green);line-height:1.25;margin:5px 0;letter-spacing:-1px;overflow-wrap:anywhere}.reverse strong{color:var(--warm)}.neutral strong{color:var(--ink)}.result p{font-size:13px;margin:0;color:#435a4b}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}.metric{padding:12px;background:#f4f6f2;border-radius:10px;min-width:0}.metric small{display:block;color:var(--muted);font-size:12px}.metric b{font-size:19px;display:block;margin-top:3px;overflow-wrap:anywhere;letter-spacing:-.5px}.chart{margin:14px 0 19px}.barlabel{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin:8px 0 5px}.barlabel b{font-variant-numeric:tabular-nums}.track{background:#eef1e9;border-radius:8px;height:17px;overflow:hidden}.fill{height:100%;min-width:0;border-radius:8px;transition:width .25s ease}.fill.deliveryfill{background:#c57a50}.fill.cookfill{background:#45946b}table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #e5ebe4;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:28%}th{font-size:12px;color:var(--muted)}tfoot td{font-weight:700}.note{font-size:12px;color:var(--muted);margin:12px 0 0}.error{padding:12px 14px;background:#fff1eb;border-radius:9px;color:#8b3022;font-size:14px}.info{margin-top:18px}.info p{margin:6px 0;font-size:14px;color:#46584d}.info ul{padding-left:22px;margin:8px 0 0;color:#46584d;font-size:14px}.info li{margin:5px 0}footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}footer a{font-weight:700}
+[hidden]{display:none!important}@media(max-width:760px){header{padding:25px 17px}main{padding:0 12px;margin-top:15px}.layout{grid-template-columns:1fr}.panel{padding:17px}.expense{padding:13px 10px 2px}}@media(max-width:350px){.row,.metrics{grid-template-columns:1fr}table{font-size:12px}th,td{padding:8px 2px}}@media(prefers-reduced-motion:reduce){.fill{transition:none}}@media print{header{background:#fff!important;color:#000;padding:10px 0}header p,.brand{color:#222}.layout{display:block}.panel{box-shadow:none;margin-bottom:10px;break-inside:avoid}.actions,footer a{display:none}main{margin:0;padding:0}.fill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+select{width:100%;font:inherit;border:1px solid #bdcbbf;border-radius:9px;padding:10px;background:white;color:var(--ink)}.unitbox input{padding-right:70px}h1{letter-spacing:-.7px}
+.lang{float:right;color:white;border:1px solid #a6c9b9;padding:5px 12px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:700}.lang:hover{background:#ffffff20}@media print{.lang{display:none}}
+</style>
+<link rel="canonical" href="https://hoonkj.github.io/smart-life-tools/delivery-vs-cooking/en.html">
+<link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/smart-life-tools/delivery-vs-cooking/">
+<link rel="alternate" hreflang="en" href="https://hoonkj.github.io/smart-life-tools/delivery-vs-cooking/en.html">
+</head>
+<body>
+<header><div class="head"><a class="lang" href="./index.html" lang="ko" hreflang="ko">한국어</a><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">Smart Life Tools</a><h1>Delivery vs Home Cooking Cost Calculator</h1><p>Compare the cost of the same number of meals for the same number of people.</p></div></header>
+<main>
+<div class="layout">
+<section class="panel" aria-labelledby="inputTitle"><h2 id="inputTitle">Meal cost inputs</h2>
+<form id="form" novalidate>
+<div class="field"><label for="currency">Currency</label><select id="currency"><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British pound</option><option value="CAD">CAD — Canadian dollar</option><option value="AUD">AUD — Australian dollar</option><option value="KRW">KRW — Korean won</option><option value="JPY">JPY — Japanese yen</option><option value="INR">INR — Indian rupee</option></select><p class="hint">Use the same currency for all costs. Changing currency does not convert prices.</p></div>
+<div class="row">
+<div class="field"><label for="people">People per meal</label><div class="unitbox"><input id="people" type="number" inputmode="numeric" min="1" max="100" step="1" value="2" required><span>people</span></div></div>
+<div class="field"><label for="times">Meals to compare per month</label><div class="unitbox"><input id="times" type="number" inputmode="numeric" min="0" max="1000" step="1" value="8" required><span>meals</span></div></div>
+</div>
+<p class="hint">Enter the total cost of one meal for everyone eating. Each delivery meal is compared with one equivalent home-cooked meal.</p>
+<div class="expense delivery"><h3>Food delivery</h3>
+<div class="row">
+<div class="field"><label for="food">Food order subtotal</label><div class="unitbox"><input id="food" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" value="24.00" required><span class="currency-unit">USD</span></div></div>
+<div class="field"><label for="deliveryFee">Delivery fees, service fees and tips</label><div class="unitbox"><input id="deliveryFee" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" value="3.00" required><span class="currency-unit">USD</span></div></div>
+<div class="field"><label for="discount">Coupons and discounts</label><div class="unitbox"><input id="discount" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" value="2.00" required><span class="currency-unit">USD</span></div></div>
+</div></div>
+<div class="expense cook"><h3>Home cooking</h3>
+<div class="row">
+<div class="field"><label for="ingredients">Ingredients actually used</label><div class="unitbox"><input id="ingredients" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" value="10.50" required><span class="currency-unit">USD</span></div></div>
+<div class="field"><label for="seasoning">Seasonings and consumables</label><div class="unitbox"><input id="seasoning" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" value="1.00" required><span class="currency-unit">USD</span></div></div>
+<div class="field"><label for="utilities">Gas, electricity and water</label><div class="unitbox"><input id="utilities" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" value="0.50" required><span class="currency-unit">USD</span></div></div>
+</div><p class="hint">If ingredients are used for several meals, enter only the cost of the portion used for this meal.</p></div>
+<div class="actions"><button type="submit" class="primary">Compare costs</button><button type="reset">Reset examples</button></div>
+</form></section>
+<section class="panel" aria-labelledby="resultTitle"><h2 id="resultTitle">Cost comparison results</h2>
+<p class="error" id="error" role="alert" hidden></p>
+<noscript><p class="error">Enable JavaScript in your browser to use this calculator.</p></noscript>
+<div id="results" aria-live="polite">
+<div class="result" id="hero"><div class="label" id="headline">Estimated monthly savings from cooking</div><strong id="monthlySaving">USD 104.00</strong><p id="heroDetails">8 meals per month · 2 people</p></div>
+<div class="metrics">
+<div class="metric"><small id="annualLabel">Estimated annual savings</small><b id="annualSaving">USD 1,248.00</b></div>
+<div class="metric"><small id="rateLabel">Cost reduction vs. delivery</small><b id="savingRate">52.0%</b></div>
+</div>
+<h3>Monthly meal costs</h3>
+<div class="chart">
+<div class="barlabel"><span>Food delivery</span><b id="deliveryMonth">USD 200.00</b></div><div class="track"><div id="deliveryBar" class="fill deliveryfill" style="width:100%"></div></div>
+<div class="barlabel"><span>Home cooking</span><b id="cookMonth">USD 96.00</b></div><div class="track"><div id="cookBar" class="fill cookfill" style="width:48%"></div></div>
+</div>
+<table><thead><tr><th scope="col">Period / quantity</th><th scope="col">Delivery</th><th scope="col">Home cooking</th><th scope="col" id="differenceHeader">Savings</th></tr></thead>
+<tbody id="comparison"></tbody></table>
+<p class="note" id="formula">Annual costs assume 12 months at the same rate.</p>
+<div class="actions"><button type="button" id="print">Print / save PDF</button><button type="button" id="copy">Copy results</button></div><p class="note" id="copyStatus" role="status"></p>
+</div></section></div>
+<section class="panel info"><h2>How it works</h2>
+<ul><li>Delivery cost = food subtotal + fees and tips − discounts</li><li>Home cooking cost = ingredients used + seasonings and consumables + utilities</li><li>Savings = difference in per-meal costs × meal count</li><li>Compare equivalent portions for the same number of people. Personal time for shopping and cooking is not included.</li></ul>
+<p>Sample prices are illustrative, not market averages. Use your own receipts for budgeting. Annual estimates assume the same costs and number of meals for 12 months.</p></section>
+</main><footer>Smart Life Tools · Inputs are processed locally in your browser. <a href="https://hoonkj.github.io/smart-life-tools/">More free calculators</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ids=['people','times','food','deliveryFee','discount','ingredients','seasoning','utilities'];
+const won=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:$('currency').value,currencyDisplay:'code',minimumFractionDigits:['KRW','JPY'].includes($('currency').value)?0:2,maximumFractionDigits:2}).format(n/100);
+function calculate(x){
+ const delivery=x.food+x.deliveryFee-x.discount;
+ const cook=x.ingredients+x.seasoning+x.utilities;
+ const delta=delivery-cook, months=x.times;
+ return {delivery,cook,delta,deliveryMonth:delivery*months,cookMonth:cook*months,monthly:delta*months,annual:delta*months*12,rate:delta>0&&delivery>0?delta/delivery*100:delta<0&&cook>0?-delta/cook*100:delta===0?0:null};
+}
+function read(){
+ let valid=true; const x={};
+ for(const id of ids){const el=$(id);const value=el.valueAsNumber;const count=id==='people'||id==='times';const ok=Number.isFinite(value)&&(count?Number.isSafeInteger(value):Math.abs(value*100-Math.round(value*100))<1e-4)&&value>=Number(el.min)&&value<=Number(el.max);el.setAttribute('aria-invalid',String(!ok));valid=valid&&ok;x[id]=count?value:Math.round(value*100);}
+ if(!valid)return {error:'Enter valid amounts. The number of people must be a positive whole number and the meal count a nonnegative whole number. Prices allow up to two decimal places.'};
+ if(x.discount>x.food+x.deliveryFee){$('discount').setAttribute('aria-invalid','true');return {error:'Discounts cannot exceed the food subtotal plus fees.'};}
+ return x;
+}
+let lastText='';
+function render(){
+ document.querySelectorAll('.currency-unit').forEach(el=>el.textContent=$('currency').value);const x=read();$('copyStatus').textContent='';
+ if(x.error){$('error').textContent=x.error;$('error').hidden=false;$('results').hidden=true;lastText='';return;}
+ $('error').hidden=true;$('results').hidden=false;
+ const c=calculate(x);const cheaper=c.delta>0?'Home cooking':c.delta<0?'Delivery':'Equal';
+ $('hero').className='result'+(c.monthly===0?' neutral':c.monthly<0?' reverse':'');
+ $('headline').textContent=c.monthly===0?'Monthly cost difference':'Estimated monthly savings with '+cheaper.toLowerCase();
+ $('monthlySaving').textContent=won(Math.abs(c.monthly));
+ $('heroDetails').textContent=x.times===0?'No meals selected for the month. See per-meal costs below.':c.delta===0?'Both options cost the same.':x.times+' meals per month · '+x.people+' people';
+ $('annualSaving').textContent=won(Math.abs(c.annual));
+ $('rateLabel').textContent=c.delta<0?'Delivery savings vs. cooking':'Cooking savings vs. delivery';
+ $('savingRate').textContent=c.rate===null?'—':c.rate.toFixed(1)+'%';
+ $('deliveryMonth').textContent=won(c.deliveryMonth);$('cookMonth').textContent=won(c.cookMonth);
+ const max=Math.max(c.deliveryMonth,c.cookMonth,1);
+ $('deliveryBar').style.width=(c.deliveryMonth/max*100)+'%';$('cookBar').style.width=(c.cookMonth/max*100)+'%';
+ $('differenceHeader').textContent=c.delta===0?'Difference':cheaper+' savings';
+ const rows=[['Per person per meal',c.delivery/x.people,c.cook/x.people],['Per meal (all people)',c.delivery,c.cook],['Per month',c.deliveryMonth,c.cookMonth],['Per year',c.deliveryMonth*12,c.cookMonth*12]];
+ $('comparison').replaceChildren();
+ for(const [label,a,b] of rows){const tr=document.createElement('tr');const th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);for(const n of [a,b,Math.abs(a-b)]){const td=document.createElement('td');td.textContent=won(n);tr.append(td);}$('comparison').append(tr);}
+ lastText=['Delivery vs Home Cooking Cost Calculator',x.people+' people, '+x.times+' meals per month','Delivery per meal: '+won(c.delivery),'Cooking per meal: '+won(c.cook),'Monthly delivery: '+won(c.deliveryMonth)+' / cooking: '+won(c.cookMonth),c.delta===0?'Equal costs':cheaper+' estimated savings: '+won(Math.abs(c.monthly))+' per month · '+won(Math.abs(c.annual))+' per year'].join('\n');
+}
+$('form').addEventListener('input',render);
+$('form').addEventListener('submit',e=>{e.preventDefault();render();if(innerWidth<=760&&!$('results').hidden)$('resultTitle').scrollIntoView({behavior:'smooth',block:'start'});});
+$('form').addEventListener('reset',()=>setTimeout(render,0));
+$('print').addEventListener('click',()=>window.print());
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);$('copyStatus').textContent='Results copied.';}catch{const box=document.createElement('textarea');box.value=lastText;box.setAttribute('readonly','');box.style.position='fixed';box.style.left='-9999px';document.body.append(box);box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();$('copyStatus').textContent=ok?'Results copied.':'Unable to copy. Please use Print / save PDF.';}});
+render();
+</script>
+</body></html>
