@@ -12,6 +12,19 @@
 <link rel="canonical" href="https://hoonkj.github.io/smart-life-tools/grocery-unit-price/">
 <link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/smart-life-tools/grocery-unit-price/">
 <link rel="alternate" hreflang="en" href="https://hoonkj.github.io/smart-life-tools/grocery-unit-price/en.html">
+<style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+</style>
 </head>
 <body><header><div class="head"><a class="lang" href="./en.html" lang="en" hreflang="en">English</a><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">생활 계산기 연구소</a><h1>장보기 단가 비교기</h1><p>용량·묶음 수량·할인까지 반영해 어떤 상품이 더 저렴한지 확인하세요.</p></div></header>
 <main><form id="form" novalidate><section class="panel"><div class="top"><h2>비교 단위 선택</h2><div class="modes" role="group" aria-label="상품 단위"><label><input type="radio" name="mode" value="weight" checked><span>무게 (g·kg)</span></label><label><input type="radio" name="mode" value="volume"><span>부피 (mL·L)</span></label><label><input type="radio" name="mode" value="count"><span>수량 (개)</span></label></div></div><p class="hint">비교 단위를 변경하면 상품 정보가 해당 단위의 예시값으로 초기화됩니다.</p><p class="hint" id="modeHint">예: 쌀, 고기, 세제(무게 표시 상품) 등. 100g 기준으로 비교합니다.</p></section>
@@ -73,4 +86,65 @@ $('reset').addEventListener('click',()=>{$('useC').checked=true;setSamples()});
 $('print').addEventListener('click',()=>window.print());
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);$('copyStatus').textContent='결과를 복사했습니다.';}catch{const t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.left='-9999px';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('copyStatus').textContent=ok?'결과를 복사했습니다.':'복사할 수 없습니다. 인쇄·PDF 저장을 이용해 주세요.';}});
 setSamples();
-</script></body></html>
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">방문 통계 설정 변경</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">방문 통계 수집 안내</strong>
+<p>사이트 개선을 위해 Google Analytics 방문 통계를 사용할 수 있습니다. 동의는 선택이며, 계산기에 입력한 값이나 계산 결과는 보내지 않습니다. 동의 후에도 언제든 설정에서 거부할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 사용 안내</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">통계 수집 동의</button><button id="sl-ga4-no" type="button">동의하지 않음</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/smart-life-tools/grocery-unit-price/", title="장보기 단가 비교기 | 생활 계산기 연구소";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script>
+</body></html>
