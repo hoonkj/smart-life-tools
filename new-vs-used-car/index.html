@@ -4,7 +4,20 @@
 <meta name="description" content="신차와 중고차의 구매 비용, 연료비, 보험료, 자동차세, 정비비, 할부 이자, 예상 매각가격을 비교해 보유기간 총비용과 월평균 비용을 계산하세요. 무료, 회원가입 불필요.">
 <style>
 :root{--navy:#14394e;--ink:#203646;--accent:#146b70;--muted:#536b79;--bg:#f1f5f7;--line:#d6e2e6;--soft:#e8f5f2;--new:#146b70;--used:#5676a6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif}header{background:var(--navy);color:#fff;padding:28px 18px 32px}.head,main{max-width:1100px;margin:auto}.brand{color:#c4e8e7;font-size:14px;font-weight:700;text-decoration:none}h1{font-size:clamp(26px,4.5vw,41px);margin:8px 0;letter-spacing:-1.5px;line-height:1.3}header p{color:#dceaf0;margin:0}main{padding:18px 14px 30px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:15px;box-shadow:0 4px 14px #14394e08}h2{font-size:20px;margin:0 0 12px;letter-spacing:-.6px}h3{font-size:16px;margin:0 0 8px}.hint{font-size:13px;color:var(--muted);margin:4px 0 10px}.common{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inputwrap{position:relative}label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}input,select,button{font:inherit;color:var(--ink)}input,select{border:1px solid #b8cbd3;border-radius:8px;background:white;width:100%;min-width:0;height:43px;padding:8px 9px}input{padding-right:55px;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #88c9cd;outline-offset:2px}.unit{position:absolute;right:8px;top:11px;color:var(--muted);font-size:12px;pointer-events:none}input[aria-invalid="true"]{border:2px solid #a73526}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vehicle{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.vehicle.new{border-top:4px solid var(--new)}.vehicle.used{border-top:4px solid var(--used)}.vehicle h3{font-size:19px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.section-title{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:13px;font-weight:800;color:var(--accent)}.wide{grid-column:1/-1}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}button{border:1px solid #b8cbd3;border-radius:9px;background:#fff;padding:10px 15px;font-weight:700;cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:#fff;flex:1}.primary:hover{background:#10565a}button:hover:not(.primary){background:#eef5f6}.hero{background:var(--soft);border-radius:12px;padding:18px;margin:12px 0}.hero span{font-size:13px;color:var(--muted);font-weight:700}.hero strong{display:block;color:var(--accent);font-size:clamp(23px,4vw,35px);line-height:1.35;overflow-wrap:anywhere}.hero p{margin:5px 0 0;color:#3c6263;font-size:14px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.result-card{border:1px solid var(--line);border-left:5px solid var(--new);padding:13px;border-radius:10px;min-width:0}.result-card:nth-child(2){border-left-color:var(--used)}.result-card small{display:block;color:var(--muted);font-size:12px}.result-card b{font-size:clamp(19px,3vw,28px);display:block;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.stats div{background:#f1f5f6;border-radius:8px;padding:8px;min-width:0}.stats b{font-size:16px;letter-spacing:-.5px}.chart{padding:12px 0}.chartline{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:9px;font-size:12px;margin:8px 0}.track{height:17px;background:#e9eef1;border-radius:5px;overflow:hidden;display:flex}.track span{height:100%}.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}th,td{padding:10px 5px;text-align:right;border-bottom:1px solid #e4ecee;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:34%}thead th{color:var(--muted)}tfoot{font-weight:800;color:var(--accent)}.error{padding:12px;background:#fff0e8;color:#952f20;border-radius:8px}.notes{font-size:14px;color:#45606f}.notes li{margin:6px 0}footer{text-align:center;font-size:12px;color:var(--muted);padding:0 14px 24px}a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:680px){.compare{grid-template-columns:1fr}.panel{padding:15px}.vehicle{padding:12px}.stats{grid-template-columns:1fr}.chartline{grid-template-columns:44px 1fr auto;gap:5px}}@media(max-width:350px){.common,.fields,.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}@media print{body{background:#fff}header{background:white;color:#111;padding:6px}.brand,header p{color:#333}.panel{box-shadow:none;break-inside:avoid}.actions{display:none}.track, .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}}
-</style></head>
+</style><style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+</style>
+</head>
 <body><header>
 <div class="head">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -63,4 +76,65 @@ for(const side of ['new','used']){$(side+'-type').addEventListener('change',()=>
 $('form').addEventListener('input',()=>render());$('form').addEventListener('submit',e=>{e.preventDefault();render();if(!$('results').hidden)$('resultTitle').scrollIntoView({behavior:'smooth'})});
 $('reset').addEventListener('click',()=>{$('years').value=5;$('distance').value=12000;for(const side of ['new','used']){for(const [key,value] of Object.entries(defaults[side]))$(side+'-'+key).value=value;updateUnits(side)}render()});
 $('print').addEventListener('click',()=>window.print());$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);$('status').textContent='결과를 복사했습니다.'}catch{const t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.left='-9999px';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('status').textContent=ok?'결과를 복사했습니다.':'복사할 수 없습니다. 인쇄·PDF 저장을 이용해 주세요.'}});render();
-</script></body></html>
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">방문 통계 설정 변경</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">방문 통계 수집 안내</strong>
+<p>사이트 개선을 위해 Google Analytics 방문 통계를 사용할 수 있습니다. 동의는 선택이며, 계산기에 입력한 값이나 계산 결과는 보내지 않습니다. 동의 후에도 언제든 설정에서 거부할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 사용 안내</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">통계 수집 동의</button><button id="sl-ga4-no" type="button">동의하지 않음</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/smart-life-tools/new-vs-used-car/", title="신차 vs 중고차 총비용 비교기 | 생활 계산기 연구소";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script>
+</body></html>
