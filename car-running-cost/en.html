@@ -8,7 +8,20 @@
 @media(max-width:760px){header{padding:25px 16px}main{padding:0 11px;margin-top:14px}.layout{grid-template-columns:1fr;gap:0}.panel{padding:17px}}@media(max-width:350px){.row,.metrics{grid-template-columns:1fr}.unit input{padding-right:65px}}@media print{header{background:white;color:black;padding:8px 0}.brand,header p{color:#333}.layout{display:block}.panel{box-shadow:none;break-inside:avoid}.actions{display:none}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0;margin:0}}
 
 h1{letter-spacing:-1px}h2{letter-spacing:-.3px}.headtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.language{color:white;border:1px solid #9eb7c4;padding:5px 12px;border-radius:7px;text-decoration:none;font-size:13px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.unit input{padding-right:76px}.unit span{font-size:11px}tbody th{font-weight:500} .hero strong{font-variant-numeric:tabular-nums} @media(max-width:380px){.settings{grid-template-columns:1fr}.row{grid-template-columns:1fr}} @media print{.language{display:none}}
-</style></head><body>
+</style><style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+</style>
+</head><body>
 <header><div class="head"><div class="headtop"><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">Smart Life Tools</a><a class="language" href="./index.html" lang="ko">한국어</a></div><h1>Car Running Cost Calculator</h1><p>Find out how much your car costs to run each month and year.</p></div></header>
 <main><div class="layout">
 <section class="panel"><h2>Vehicle &amp; expenses</h2><form id="form" novalidate>
@@ -52,4 +65,65 @@ let lastText='';
 function render(){const x=read(),d=$('units').value==='us'?'mi':'km';$('copyStatus').textContent='';if(!x){$('error').hidden=false;$('error').textContent='Please check your inputs. Distance and costs must be non-negative, and efficiency must be at least 0.01. Use whole numbers for distance and stay within the input limits.';$('results').hidden=true;lastText='';return}const r=calculate(x);$('error').hidden=true;$('results').hidden=false;$('monthly').textContent=money(r.total/12);$('summary').textContent=num(x.distance)+' '+d+'/year · '+$('type').selectedOptions[0].textContent;$('annual').textContent=money(r.total);$('perKm').textContent=r.perKm===null?'—':money(r.perKm,true);$('energyMonth').textContent=money(r.energy/12);$('distanceMonth').textContent=num(x.distance/12)+' '+d;$('totalM').textContent=money(r.total/12);$('totalY').textContent=money(r.total);$('fullM').textContent=money(r.full/12);$('fullY').textContent='Annual '+money(r.full)+' · Depreciation '+money(x.depreciation)+'/year';$('bar').replaceChildren();$('legend').replaceChildren();$('breakdown').replaceChildren();for(let i=0;i<r.entries.length;i++){const [label,amount]=r.entries[i],part=document.createElement('span');part.style.background=colors[i];part.style.width=(r.total?amount/r.total*100:0)+'%';$('bar').append(part);const legend=document.createElement('span'),dot=document.createElement('i');dot.style.background=colors[i];legend.append(dot,label);$('legend').append(legend);const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);for(const v of [amount/12,amount]){const td=document.createElement('td');td.textContent=money(v);tr.append(td)}$('breakdown').append(tr)}
 lastText=['Car Running Cost Calculator','Annual distance: '+num(x.distance)+' '+d,'Monthly running cost: '+money(r.total/12),'Annual running cost: '+money(r.total),'Cost per '+d+': '+(r.perKm===null?'Not applicable':money(r.perKm,true)),...r.entries.map(e=>e[0]+' per year: '+money(e[1])),'Annual cost including depreciation: '+money(r.full)].join('\n')}
 for(const id of ['type','units','currency'])$(id).addEventListener('change',()=>{updateUnits();render()});$('form').addEventListener('input',e=>{if(e.target.tagName==='INPUT')render()});$('form').addEventListener('submit',e=>{e.preventDefault();render();if(innerWidth<=760&&!$('results').hidden)$('resultTitle').scrollIntoView({behavior:'smooth'})});$('reset').addEventListener('click',()=>{$('type').value='gas';$('units').value='metric';$('currency').value='USD';for(const id of Object.keys(defs))$(id).value=defs[id][2];updateUnits();render()});$('print').addEventListener('click',()=>window.print());$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);$('copyStatus').textContent='Results copied.'}catch{const t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.left='-9999px';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('copyStatus').textContent=ok?'Results copied.':'Copy unavailable. Please use Print / Save PDF.'}});updateUnits();render();
-</script></body></html>
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">Visitor analytics settings</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">Optional visitor analytics</strong>
+<p>We use Google Analytics to understand visits and improve this site only if you consent. Calculator inputs and calculated results are not sent. You can change your choice at any time. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">Allow analytics</button><button id="sl-ga4-no" type="button">Decline</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/smart-life-tools/car-running-cost/en.html", title="Car Running Cost Calculator | Smart Life Tools";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script>
+</body></html>
