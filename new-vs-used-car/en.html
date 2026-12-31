@@ -34,8 +34,8 @@ input[id$="-energyPrice"],input[id$="-efficiency"]{padding-right:85px}@media(max
 .smartcar-offer a.smartcar-cta:focus-visible{outline:3px solid #d38a32;outline-offset:3px}
 @media(max-width:600px){.smartcar-offer{padding:15px;gap:10px}.smartcar-offer .smartcar-buy{width:100%;align-items:flex-start}.smartcar-offer a.smartcar-cta{width:100%}}
 @media print{.smartcar-offer{display:none!important}}
-</style></head>
-<body><header><div class="head"><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">Smart Life Tools</a><a href="./index.html" lang="ko" class="lang" style="float:right;color:white;border:1px solid #9eb7c4;padding:4px 12px;border-radius:7px;text-decoration:none">한국어</a><h1>New vs Used Car Cost Calculator</h1><p>Compare the full cost of ownership over the same period, not just the purchase price.</p></div></header>
+</style><link rel="canonical" href="https://smart-life-tools-8ta.pages.dev/new-vs-used-car/en.html"><link rel="alternate" hreflang="ko" href="https://smart-life-tools-8ta.pages.dev/new-vs-used-car/"><link rel="alternate" hreflang="en" href="https://smart-life-tools-8ta.pages.dev/new-vs-used-car/en.html"></head>
+<body><header><div class="head"><a class="brand" href="../">Smart Life Tools</a><a href="./index.html" lang="ko" class="lang" style="float:right;color:white;border:1px solid #9eb7c4;padding:4px 12px;border-radius:7px;text-decoration:none">한국어</a><h1>New vs Used Car Cost Calculator</h1><p>Compare the full cost of ownership over the same period, not just the purchase price.</p></div></header>
 <main><form id="form" novalidate>
 <section class="panel"><h2>Comparison assumptions</h2><div class="common"><div><label for="currency">Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>INR</option></select></div><div><label for="units">Distance &amp; fuel units</label><select id="units"><option value="metric">Kilometers / liters</option><option value="us">Miles / US gallons</option></select></div>
 <div><label for="years">Ownership period</label><div class="inputwrap"><input id="years" type="number" min="1" max="30" step="1" value="5" required><span class="unit">years</span></div></div>
@@ -60,9 +60,9 @@ input[id$="-energyPrice"],input[id$="-efficiency"]{padding-right:85px}@media(max
 <li>Loan principal is included in the purchase price. Enter total expected interest over the selected ownership period. The result is a cost estimate, not a monthly payment or cash-flow schedule.</li>
 <li>Enter expected net proceeds when selling the car. Taxes, insurance, energy prices, repairs and resale values may change. Inflation, time value of money and opportunity costs are not included.</li>
 <li>For plug-in hybrids, add extra charging costs to other expenses without double-counting. Compare condition, safety, warranty and performance separately.</li>
-</ul><p><a href="https://hoonkj.github.io/smart-life-tools/car-running-cost/en.html">Car Running Cost Calculator</a> · <a href="https://hoonkj.github.io/smart-life-tools/">More calculators</a></p></section>
-<noscript><p class="error">Enable JavaScript to use the calculator.</p></noscript></main>
-<footer>Smart Life Tools · Your inputs are processed locally in your browser and are not sent to a server.</footer>
+</ul><p><a href="../car-running-cost/en.html">Car Running Cost Calculator</a> · <a href="../">More calculators</a></p></section>
+<noscript><p class="error">Enable JavaScript to use the calculator.</p></noscript><section id="usage-guide" style="max-width:1100px;margin:22px auto;padding:20px;border:1px solid #dbe3e9;border-radius:12px;background:#fff;color:#203c50;line-height:1.7"><h2 style="margin-top:0">Compare new and used cars over the same period</h2><p>Use the same ownership period and distance. Enter the purchase price, operating expenses, financing interest and expected resale value for each car.</p><h3>Worked example</h3><p>Example in any consistent currency: a car costing 30,000 with 10,000 in operating expenses and a 16,000 resale value has a net cost of 24,000. A used car costing 18,000 with 12,000 in expenses and a 7,000 resale value costs 23,000 net. A small change in repairs or resale could reverse the comparison.</p><h3>What to check</h3><p>Use actual quotes and check financing and repair history. Future costs and resale prices are estimates.</p><p><a href="../guide.html">More calculation guides (Korean)</a></p></section></main>
+<footer>Smart Life Tools · Your inputs are processed locally in your browser and are not sent to a server.<div style="margin:12px 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px"><a href="../">Home</a><a href="../guide.html">Guides (KO)</a><a href="../about.html">About (KO)</a><a href="../privacy.html">Privacy (KO/EN)</a><a href="../contact.html">Contact (KO/EN)</a></div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -98,7 +98,7 @@ $('print').addEventListener('click',()=>window.print());$('copy').addEventListen
 (function(){
 'use strict';
 const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
-const page="https://hoonkj.github.io/smart-life-tools/new-vs-used-car/en.html", title="New vs Used Car Cost Calculator | Smart Life Tools";
+const page=new URL("./en.html",location.href).href, title="New vs Used Car Cost Calculator | Smart Life Tools";
 const panel=document.getElementById('sl-ga4-panel');
 let started=false;
 function read(){try{return localStorage.getItem(key)}catch(e){return null}}

@@ -36,8 +36,8 @@ h1{letter-spacing:-1px}h2{letter-spacing:-.3px}.headtop{display:flex;align-items
 .smartcar-offer a.smartcar-cta:focus-visible{outline:3px solid #d38a32;outline-offset:3px}
 @media(max-width:600px){.smartcar-offer{padding:15px;gap:10px}.smartcar-offer .smartcar-buy{width:100%;align-items:flex-start}.smartcar-offer a.smartcar-cta{width:100%}}
 @media print{.smartcar-offer{display:none!important}}
-</style></head><body>
-<header><div class="head"><div class="headtop"><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">Smart Life Tools</a><a class="language" href="./index.html" lang="ko">한국어</a></div><h1>Car Running Cost Calculator</h1><p>Find out how much your car costs to run each month and year.</p></div></header>
+</style><link rel="canonical" href="https://smart-life-tools-8ta.pages.dev/car-running-cost/en.html"><link rel="alternate" hreflang="ko" href="https://smart-life-tools-8ta.pages.dev/car-running-cost/"><link rel="alternate" hreflang="en" href="https://smart-life-tools-8ta.pages.dev/car-running-cost/en.html"></head><body>
+<header><div class="head"><div class="headtop"><a class="brand" href="../">Smart Life Tools</a><a class="language" href="./index.html" lang="ko">한국어</a></div><h1>Car Running Cost Calculator</h1><p>Find out how much your car costs to run each month and year.</p></div></header>
 <main><div class="layout">
 <section class="panel"><h2>Vehicle &amp; expenses</h2><form id="form" novalidate>
 <div class="settings"><div class="field"><label for="currency">Currency</label><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>JPY</option><option>KRW</option><option>INR</option></select></div><div class="field"><label for="units">Distance &amp; fuel units</label><select id="units"><option value="metric">Kilometers / liters</option><option value="us">Miles / US gallons</option></select></div></div>
@@ -65,8 +65,8 @@ h1{letter-spacing:-1px}h2{letter-spacing:-.3px}.headtop{display:flex;align-items
 <li>Optional depreciation is displayed separately. Vehicle purchase price and loan principal are excluded from running costs.</li>
 <li>Taxes and insurance are manual inputs. For plug-in hybrids, include any additional electricity cost in other monthly expenses and avoid double-counting.</li>
 <li>Results are estimates based on your inputs. Actual costs vary with usage and future prices.</li>
-</ul></section></main>
-<footer>Smart Life Tools · Your inputs are processed in your browser and are not sent to a server. <a href="https://hoonkj.github.io/smart-life-tools/">More calculators</a></footer>
+</ul></section><section id="usage-guide" style="max-width:1100px;margin:22px auto;padding:20px;border:1px solid #dbe3e9;border-radius:12px;background:#fff;color:#203c50;line-height:1.7"><h2 style="margin-top:0">Separate running costs from depreciation</h2><p>Enter annual bills in annual fields and parking or toll charges in monthly fields. Distinguish financing interest from principal and depreciation from cash expenses.</p><h3>Worked example</h3><p>Metric example: 12,000 km / 12 km/L × 1.70 per L = 1,700 in yearly fuel. Add 850 insurance and 600 maintenance: the subtotal is 3,150, or 262.50 per month. Add other expenses for your actual estimate.</p><h3>What to check</h3><p>Monthly averages smooth out annual bills. Depreciation is an estimated loss in value rather than an immediate cash payment.</p><p><a href="../guide.html">More calculation guides (Korean)</a></p></section></main>
+<footer>Smart Life Tools · Your inputs are processed in your browser and are not sent to a server. <a href="../">More calculators</a><div style="margin:12px 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px"><a href="../">Home</a><a href="../guide.html">Guides (KO)</a><a href="../about.html">About (KO)</a><a href="../privacy.html">Privacy (KO/EN)</a><a href="../contact.html">Contact (KO/EN)</a></div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -93,7 +93,7 @@ for(const id of ['type','units','currency'])$(id).addEventListener('change',()=>
 (function(){
 'use strict';
 const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
-const page="https://hoonkj.github.io/smart-life-tools/car-running-cost/en.html", title="Car Running Cost Calculator | Smart Life Tools";
+const page=new URL("./en.html",location.href).href, title="Car Running Cost Calculator | Smart Life Tools";
 const panel=document.getElementById('sl-ga4-panel');
 let started=false;
 function read(){try{return localStorage.getItem(key)}catch(e){return null}}

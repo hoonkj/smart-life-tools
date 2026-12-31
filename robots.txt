@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smart-life-tools-8ta.pages.dev/sitemap.xml

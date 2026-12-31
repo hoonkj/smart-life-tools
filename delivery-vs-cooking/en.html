@@ -15,9 +15,9 @@ main{max-width:1100px;margin:22px auto 42px;padding:0 20px}.layout{display:grid;
 select{width:100%;font:inherit;border:1px solid #bdcbbf;border-radius:9px;padding:10px;background:white;color:var(--ink)}.unitbox input{padding-right:70px}h1{letter-spacing:-.7px}
 .lang{float:right;color:white;border:1px solid #a6c9b9;padding:5px 12px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:700}.lang:hover{background:#ffffff20}@media print{.lang{display:none}}
 </style>
-<link rel="canonical" href="https://hoonkj.github.io/smart-life-tools/delivery-vs-cooking/en.html">
-<link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/smart-life-tools/delivery-vs-cooking/">
-<link rel="alternate" hreflang="en" href="https://hoonkj.github.io/smart-life-tools/delivery-vs-cooking/en.html">
+<link rel="canonical" href="https://smart-life-tools-8ta.pages.dev/delivery-vs-cooking/en.html">
+<link rel="alternate" hreflang="ko" href="https://smart-life-tools-8ta.pages.dev/delivery-vs-cooking/">
+<link rel="alternate" hreflang="en" href="https://smart-life-tools-8ta.pages.dev/delivery-vs-cooking/en.html">
 <style id="sl-ga4-css">
 #sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
 #sl-ga4-panel[hidden]{display:none!important}
@@ -33,7 +33,7 @@ select{width:100%;font:inherit;border:1px solid #bdcbbf;border-radius:9px;paddin
 </style>
 </head>
 <body>
-<header><div class="head"><a class="lang" href="./index.html" lang="ko" hreflang="ko">한국어</a><a class="brand" href="https://hoonkj.github.io/smart-life-tools/">Smart Life Tools</a><h1>Delivery vs Home Cooking Cost Calculator</h1><p>Compare the cost of the same number of meals for the same number of people.</p></div></header>
+<header><div class="head"><a class="lang" href="./index.html" lang="ko" hreflang="ko">한국어</a><a class="brand" href="../">Smart Life Tools</a><h1>Delivery vs Home Cooking Cost Calculator</h1><p>Compare the cost of the same number of meals for the same number of people.</p></div></header>
 <main>
 <div class="layout">
 <section class="panel" aria-labelledby="inputTitle"><h2 id="inputTitle">Meal cost inputs</h2>
@@ -80,7 +80,7 @@ select{width:100%;font:inherit;border:1px solid #bdcbbf;border-radius:9px;paddin
 <section class="panel info"><h2>How it works</h2>
 <ul><li>Delivery cost = food subtotal + fees and tips − discounts</li><li>Home cooking cost = ingredients used + seasonings and consumables + utilities</li><li>Savings = difference in per-meal costs × meal count</li><li>Compare equivalent portions for the same number of people. Personal time for shopping and cooking is not included.</li></ul>
 <p>Sample prices are illustrative, not market averages. Use your own receipts for budgeting. Annual estimates assume the same costs and number of meals for 12 months.</p></section>
-</main><footer>Smart Life Tools · Inputs are processed locally in your browser. <a href="https://hoonkj.github.io/smart-life-tools/">More free calculators</a></footer>
+<section id="usage-guide" style="max-width:1100px;margin:22px auto;padding:20px;border:1px solid #dbe3e9;border-radius:12px;background:#fff;color:#203c50;line-height:1.7"><h2 style="margin-top:0">Compare the same number of meals</h2><p>Use equivalent portions and meal frequency. Compare the complete delivery charge against grocery and other cooking costs, separating per-order and per-person figures.</p><h3>Worked example</h3><p>A delivery order costing 24 and a home-cooked meal costing 14 differ by 10. At eight comparable orders a month, the difference is 80 monthly, or 960 annually at the same frequency.</p><h3>What to check</h3><p>Time costs are separate from cash expenses. Leftovers, promotions and changing meal frequency affect the result.</p><p><a href="../guide.html">More calculation guides (Korean)</a></p></section></main><footer>Smart Life Tools · Inputs are processed locally in your browser. <a href="../">More free calculators</a><div style="margin:12px 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px"><a href="../">Home</a><a href="../guide.html">Guides (KO)</a><a href="../about.html">About (KO)</a><a href="../privacy.html">Privacy (KO/EN)</a><a href="../contact.html">Contact (KO/EN)</a></div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -138,7 +138,7 @@ render();
 (function(){
 'use strict';
 const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
-const page="https://hoonkj.github.io/smart-life-tools/delivery-vs-cooking/en.html", title="Delivery vs Home Cooking Cost Calculator | Smart Life Tools";
+const page=new URL("./en.html",location.href).href, title="Delivery vs Home Cooking Cost Calculator | Smart Life Tools";
 const panel=document.getElementById('sl-ga4-panel');
 let started=false;
 function read(){try{return localStorage.getItem(key)}catch(e){return null}}
